@@ -1,0 +1,45 @@
+# Full Stack Technologies — trailer
+
+A 45-second, movie-trailer-style brand video built from the site's own assets:
+the brand kit (orange `#F7931A` on near-black, Inter + Manrope, the stacked-S
+mark), the seven product showcases under `public/showcase/`, and the copy in
+`lib/content.ts`. Everything renders from code, so re-cutting it is an edit, not a
+re-shoot.
+
+| File           | What it is                                                                                      |
+| -------------- | ----------------------------------------------------------------------------------------------- |
+| `trailer.html` | The composition: a 1920×1080 stage whose every motion is a Web Animation, scrubbable by ms.     |
+| `score.mjs`    | Synthesizes the soundtrack (drone, hits on the text beats, montage ticks, riser, pad) to WAV.   |
+| `render.mjs`   | Serves the repo, scrubs the timeline frame by frame in headless Chromium, pipes PNGs to ffmpeg. |
+
+## Render
+
+```bash
+node scripts/trailer/score.mjs          # writes scripts/trailer/score.wav
+node scripts/trailer/render.mjs out.mp4 # 1920×1080, 30 fps, H.264 + AAC
+```
+
+Needs `ffmpeg` on PATH and `playwright` resolvable from the script (it is not a
+project dependency; `npx playwright install chromium` after `pnpm add -D playwright`
+if it isn't). Env: `FPS` (default 30), `START_MS` / `END_MS` to trim while iterating,
+`STILLS=dir` to also keep one PNG per second.
+
+## Preview in a browser
+
+Serve the repo root (for example `npx serve .`) and open
+`/scripts/trailer/trailer.html`. Click ▶ Play: the page plays the timeline live with
+`score.wav`. Without `?render=1` it is just a preview; the renderer uses that flag to
+skip the play button.
+
+## Editing the cut
+
+- Timings live in the `T` map near the top of the script in `trailer.html`; the beat
+  times in `score.mjs` mirror them, so change both.
+- Products, taglines, accents and cover shots are the `PRODUCTS` array; the mosaic
+  before the logo reveal is `MOSAIC`.
+- Base CSS is each element's hidden state and animations use `fill: "forwards"`, so an
+  element appears only once its animation starts. Keep "in" and "out" as separate
+  animations with that fill, or a later "out" will hold the element visible from frame 0.
+- Film grain is seeded from the frame time, so renders are reproducible.
+
+The generated `score.wav` and any `.mp4` are build outputs and are git-ignored.

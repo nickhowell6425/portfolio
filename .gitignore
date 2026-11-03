@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# trailer build outputs
+/scripts/trailer/score.wav
+/scripts/trailer/*.mp4
