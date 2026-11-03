@@ -26,10 +26,6 @@
       }
 
       :root {
-        --bg0: #111214;
-        --bg1: #171717;
-        --surface: #1d1f23;
-        --border: #393d45;
         --text: #fafaf7;
         --dim: #bcc2cc;
         --faint: #858c98;
@@ -76,19 +72,10 @@
       }
 
       #backdrop {
+        opacity: 1;
         background:
           radial-gradient(900px 600px at 50% 60%, rgba(247, 147, 26, 0.07), transparent 70%),
           linear-gradient(#0b0b0c, #111214);
-        opacity: 1;
-      }
-      #grid {
-        opacity: 1;
-        background-image:
-          linear-gradient(rgba(250, 250, 247, 0.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(250, 250, 247, 0.035) 1px, transparent 1px);
-        background-size: 96px 96px;
-        background-position: center;
-        mask-image: radial-gradient(70% 70% at 50% 50%, #000 30%, transparent 100%);
       }
 
       /* ---- cold open ---- */
@@ -128,7 +115,7 @@
         color: var(--accent);
       }
 
-      /* ---- montage ---- */
+      /* ---- footage ---- */
       .group {
         position: absolute;
         inset: 0;
@@ -141,26 +128,6 @@
         inset: 0;
         opacity: 0;
         overflow: hidden;
-      }
-      .shot .img {
-        position: absolute;
-        inset: -5%;
-        background-size: cover;
-        background-position: center top;
-        will-change: transform, filter;
-      }
-      .shot .img.contain {
-        inset: 4% 0;
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center;
-      }
-      .shot .bd {
-        position: absolute;
-        inset: -10%;
-        background-size: cover;
-        background-position: center;
-        filter: blur(50px) brightness(0.35) saturate(1.3);
       }
       .shot .wrap {
         position: absolute;
@@ -176,81 +143,96 @@
         pointer-events: none;
         background: #000;
       }
-      .group .scrim {
+      /* a captured clip: dark space, the product's glow, the live card floating in perspective */
+      .clip {
         position: absolute;
         inset: 0;
-        pointer-events: none;
+        opacity: 0;
+        overflow: hidden;
+        perspective: 2400px;
         background:
-          linear-gradient(180deg, rgba(8, 8, 9, 0.55) 0%, rgba(8, 8, 9, 0) 24%),
-          linear-gradient(
-            90deg,
-            rgba(8, 8, 9, 0.9) 0%,
-            rgba(8, 8, 9, 0.62) 30%,
-            rgba(8, 8, 9, 0.1) 60%,
-            rgba(8, 8, 9, 0) 78%
+          radial-gradient(
+            1100px 700px at 50% 48%,
+            color-mix(in oklab, var(--p) 22%, transparent),
+            transparent 70%
           ),
-          linear-gradient(0deg, rgba(8, 8, 9, 0.85) 0%, rgba(8, 8, 9, 0) 42%);
+          linear-gradient(#0a0a0b, #121214);
       }
-      .group .card {
+      .clip .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(250, 250, 247, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(250, 250, 247, 0.04) 1px, transparent 1px);
+        background-size: 120px 120px;
+        background-position: center;
+        mask-image: radial-gradient(60% 60% at 50% 50%, #000 20%, transparent 100%);
+      }
+      .clip .card {
+        position: absolute;
+        left: 65%;
+        top: 50%;
+        transform-style: preserve-3d;
+        will-change: transform, filter;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow:
+          0 60px 120px -30px rgba(0, 0, 0, 0.9),
+          0 0 0 1px rgba(250, 250, 247, 0.08),
+          0 0 90px -20px color-mix(in oklab, var(--p) 55%, transparent);
+        background: #000;
+      }
+      .clip .card canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .clip .label {
         position: absolute;
         left: 140px;
-        bottom: 150px;
+        top: 110px;
+        font: 500 22px/1 var(--mono);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--faint);
+        opacity: 0;
+      }
+      .clip .label b {
+        color: var(--p);
+        font-weight: 600;
+      }
+      /* lower-third caption: what we do for you */
+      .cap {
+        position: absolute;
+        left: 140px;
+        bottom: 140px;
         display: grid;
         grid-template-columns: 8px 1fr;
-        column-gap: 36px;
+        column-gap: 34px;
+        opacity: 1;
       }
-      .group .bar {
+      .cap .bar {
         width: 8px;
         height: 100%;
-        background: var(--p, var(--accent));
+        background: var(--accent);
         transform-origin: top;
         transform: scaleY(0);
         border-radius: 2px;
-        box-shadow: 0 0 28px var(--p, var(--accent));
+        box-shadow: 0 0 28px var(--accent);
       }
-      .group .mask {
+      .cap .mask {
         overflow: hidden;
       }
-      .group .name {
-        font: 800 128px/1 var(--head);
-        letter-spacing: -0.04em;
+      .cap .txt {
+        font: 800 76px/1.08 var(--head);
+        letter-spacing: -0.035em;
         color: var(--text);
         transform: translateY(110%);
+        max-width: 620px;
       }
-      .group .tag {
-        font: 400 34px/1.3 var(--sans);
-        color: var(--dim);
-        max-width: 1150px;
-        margin-top: 22px;
-        transform: translateY(120%);
-      }
-      .group .num {
-        position: absolute;
-        right: 140px;
-        top: 120px;
-        font: 500 24px/1 var(--mono);
-        color: var(--faint);
-        letter-spacing: 0.2em;
-        opacity: 0;
-      }
-      .group .num b {
-        color: var(--p, var(--accent));
-        font-weight: 600;
-      }
-      .group .prog {
-        position: absolute;
-        left: 140px;
-        right: 140px;
-        bottom: 96px;
-        height: 2px;
-        background: rgba(250, 250, 247, 0.12);
-      }
-      .group .prog i {
-        display: block;
-        height: 100%;
-        background: var(--p, var(--accent));
-        transform-origin: left;
-        transform: scaleX(0);
+      #captions {
+        opacity: 1;
+        pointer-events: none;
       }
       #blooms {
         opacity: 1;
@@ -266,31 +248,6 @@
         background: #fff;
         opacity: 0;
         mix-blend-mode: screen;
-      }
-
-      /* ---- status row ---- */
-      #status {
-        opacity: 0;
-      }
-      #status .row {
-        display: flex;
-        align-items: center;
-        gap: 40px;
-        font: 500 44px/1 var(--sans);
-        letter-spacing: -0.01em;
-        color: var(--text);
-      }
-      #status .row span {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-      #status .row i {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: var(--accent);
-        opacity: 0;
-        box-shadow: 0 0 18px var(--accent);
       }
 
       /* ---- mosaic ---- */
@@ -460,26 +417,18 @@
   <body>
     <div id="stage">
       <div id="backdrop" class="layer"></div>
-      <div id="grid" class="layer"></div>
 
       <div id="presents" class="layer center">
         <div id="hairline"></div>
-        <div class="kicker">Full Stack Technologies presents</div>
+        <div class="kicker">Full Stack Technologies</div>
       </div>
 
-      <div class="layer center" id="lines"></div>
-
-      <div id="montage" class="layer" style="opacity: 1"></div>
+      <div id="footage" class="layer" style="opacity: 1"></div>
+      <div id="captions" class="layer"></div>
       <div id="blooms" class="layer"></div>
       <div id="flash" class="layer"></div>
 
       <div class="layer center" id="stingers"></div>
-      <div id="status" class="layer center">
-        <div class="row">
-          <span>App ideas to production</span><i></i> <span>AI-assisted</span><i></i>
-          <span>Engineer-led</span>
-        </div>
-      </div>
 
       <div id="mosaic" class="layer">
         <div class="plane"></div>
@@ -534,12 +483,14 @@
       // ============================================================
       // Timeline. Everything is a Web Animation with fill:"forwards" (base CSS is
       // each element's hidden state), so the renderer can scrub to any millisecond
-      // deterministically. Paradox runs live in an iframe on a virtual clock that
-      // the same seek() advances.
+      // deterministically. Paradox's homepage runs live in an iframe on a virtual
+      // clock; every other product is footage captured from the running site
+      // (scripts/trailer/capture.mjs) and drawn frame by frame onto a canvas.
       // ============================================================
       const RENDER = new URLSearchParams(location.search).has("render");
       const EASE_OUT = "cubic-bezier(.16,1,.3,1)";
       const EASE_IN = "cubic-bezier(.7,0,1,.55)";
+      const FPS = 30;
       const anims = [];
       function anim(el, keyframes, { at = 0, dur = 500, easing = "linear" } = {}) {
         const a = el.animate(keyframes, { delay: at, duration: dur, easing, fill: "forwards" });
@@ -556,88 +507,110 @@
       };
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-      // ---- script ----
-      const PARADOX_LEN = 7400,
-        SHOT = 1700,
-        PRODUCT_LEN = SHOT * 2;
-      const T = { l1: 2600, l2: 4400, l3: 6200, l4: 8200, montage: 9800 };
-      T.products = T.montage + PARADOX_LEN; // 17200
-      T.s1 = T.products + 6 * PRODUCT_LEN; // 37600
-      T.s2 = T.s1 + 1800;
-      T.status = T.s2 + 2000; // 39400, 41400
-      T.mosaic = T.status + 2600;
-      T.logo = T.mosaic + 3000; // 44000, 47000
-      T.url = T.logo + 1800;
-      T.cta = T.url + 1200; // 48800, 50000
-      T.fadeOut = T.cta + 3600;
-      T.end = T.fadeOut + 1000; // 53600, 54600
-      window.TRAILER_END = T.end;
-
-      // Each product: two screens; the second one is zoomed through into the next.
-      // focus = where the dive goes (transform-origin). contain = portrait screen,
-      // shown framed over a blurred backdrop instead of cropped.
-      const PRODUCTS = [
+      // ---- the cut ----
+      // Groups: one caption (what we do for you) over one or two captured clips.
+      // `use` trims a clip to its first N frames. Products are named only in the
+      // small mono label; nothing counts them.
+      const PARADOX_LEN = 5600;
+      const GROUPS = [
         {
-          name: "Timetrack",
-          tag: "Time tracking for the age of AI, with records you can inspect.",
-          accent: "#ffb454",
-          shots: [
-            { img: "/public/showcase/timetrack/cover.webp", focus: "50% 45%" },
-            { img: "/public/showcase/timetrack/reports.webp", focus: "50% 52%" },
+          caption: null,
+          clips: [
+            {
+              id: "paradox-spine",
+              label: "Paradox · <b>interactive timeline</b>",
+              accent: "#3edba6",
+              use: 100,
+            },
           ],
         },
         {
-          name: "Constellation",
-          tag: "Know what to work on next, across every client.",
-          accent: "#c8f542",
-          shots: [
-            { img: "/public/showcase/constellation/cover.webp", focus: "72% 36%" },
-            { img: "/public/showcase/constellation/timeline.webp", focus: "56% 50%" },
+          caption: "Review your app<br>or AI prototype.",
+          clips: [
+            {
+              id: "timetrack-flap",
+              label: "Timetrack · <b>key sign-in</b>",
+              accent: "#ffb454",
+              use: 95,
+            },
+            {
+              id: "timetrack-dial",
+              label: "Timetrack · <b>day dial</b>",
+              accent: "#ffb454",
+              use: 70,
+            },
           ],
         },
         {
-          name: "Helm",
-          tag: "One decision at a time, across every client and every agent.",
-          accent: "#ff6b3d",
-          shots: [
-            { img: "/public/showcase/helm/cover.webp", focus: "50% 46%" },
-            { img: "/public/showcase/helm/rules.webp", focus: "62% 42%" },
+          caption: "Build the first<br>production release.",
+          clips: [
+            {
+              id: "constellation-rank",
+              label: "Constellation · <b>ranked queue</b>",
+              accent: "#c8f542",
+              use: 85,
+            },
+            { id: "helm-deck", label: "Helm · <b>decision deck</b>", accent: "#ff6b3d", use: 95 },
           ],
         },
         {
-          name: "Nemo",
-          tag: "Your AI memory, kept in one place and carried into any model.",
-          accent: "#8979e4",
-          shots: [
-            { img: "/public/showcase/nemo/identity.webp", focus: "34% 42%" },
-            { img: "/public/showcase/nemo/launch-kits.webp", focus: "50% 36%" },
+          caption: "Learn to build<br>with AI, hands-on.",
+          clips: [
+            {
+              id: "nemo-launch",
+              label: "Nemo · <b>assemble &amp; launch</b>",
+              accent: "#8979e4",
+              use: 110,
+            },
+            {
+              id: "helm-voice",
+              label: "Helm · <b>people &amp; voice</b>",
+              accent: "#ff6b3d",
+              use: 90,
+            },
           ],
         },
         {
-          name: "Snake n Friends",
-          tag: "Classic snake, rebuilt for a phone and played head to head.",
-          accent: "#59f425",
-          shots: [
-            { img: "/public/showcase/snakenfriends/cover.webp", focus: "62% 50%" },
-            { img: "/public/showcase/snakenfriends/game.webp", focus: "50% 42%", contain: true },
-          ],
-        },
-        {
-          name: "Coverly",
-          tag: "Every policy. One place. Answers on demand.",
-          accent: "#3b82f6",
-          shots: [
-            { img: "/public/showcase/coverly/cover.webp", focus: "66% 50%" },
-            { img: "/public/showcase/coverly/answer.webp", focus: "50% 38%", contain: true },
+          caption: "Keep a technical<br>lead on call.",
+          clips: [
+            {
+              id: "snake-grid",
+              label: "Snake n Friends · <b>the grid</b>",
+              accent: "#59f425",
+              use: 110,
+            },
+            {
+              id: "coverly-ask",
+              label: "Coverly · <b>ask your policies</b>",
+              accent: "#3b82f6",
+              use: 115,
+            },
           ],
         },
       ];
-      const PARADOX = {
-        name: "Paradox",
-        tag: "A living multiverse of stories.",
-        accent: "#3edba6",
-        focusOut: "50% 52%",
-      };
+      const T = { paradox: 1400 };
+      T.clips = T.paradox + PARADOX_LEN; // 7000
+      let cursor = T.clips;
+      for (const g of GROUPS) {
+        g.start = cursor;
+        for (const c of g.clips) {
+          c.start = cursor;
+          c.len = Math.round((c.use / FPS) * 1000);
+          cursor += c.len;
+        }
+        g.len = cursor - g.start;
+      }
+      T.stinger = cursor; // ≈ 36000
+      T.mosaic = T.stinger + 1800;
+      T.logo = T.mosaic + 2400;
+      T.url = T.logo + 1800;
+      T.cta = T.url + 1200;
+      T.fadeOut = T.cta + 3200;
+      T.end = T.fadeOut + 1000;
+      window.TRAILER_T = T;
+      window.TRAILER_END = T.end;
+
+      const PARADOX = { accent: "#3edba6", focusOut: "50% 52%" };
       const MOSAIC = [
         "/public/showcase/paradox/timeline.webp",
         "/public/showcase/timetrack/reports.webp",
@@ -657,25 +630,27 @@
         "/public/showcase/constellation/queue.webp",
       ];
 
-      // ---- cold open ----
+      // ---- cold open (short) ----
       anim($("#hairline"), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-        at: 200,
-        dur: 1500,
+        at: 100,
+        dur: 1100,
         easing: EASE_OUT,
       });
-      anim($("#hairline"), [{ opacity: 1 }, { opacity: 0 }], { at: T.l1 - 120, dur: 120 });
+      anim($("#hairline"), [{ opacity: 1 }, { opacity: 0 }], { at: T.paradox - 80, dur: 80 });
       anim(
         $("#presents .kicker"),
         [
           { opacity: 0, letterSpacing: ".9em", transform: "translateY(60px)" },
           { opacity: 1, letterSpacing: ".55em", transform: "translateY(60px)" },
         ],
-        { at: 500, dur: 1300, easing: EASE_OUT },
+        { at: 250, dur: 1000, easing: EASE_OUT },
       );
-      anim($("#presents .kicker"), [{ opacity: 1 }, { opacity: 0 }], { at: T.l1 - 120, dur: 120 });
-      anim($("#grid"), [{ opacity: 1 }, { opacity: 0 }], { at: T.l1, dur: 1 });
+      anim($("#presents .kicker"), [{ opacity: 1 }, { opacity: 0 }], {
+        at: T.paradox - 80,
+        dur: 80,
+      });
 
-      // ---- big lines ----
+      // ---- helpers ----
       function bigLine(parent, html, start, end, { accent = false } = {}) {
         const d = el("div", "line" + (accent ? " accent" : ""), html);
         parent.appendChild(d);
@@ -699,208 +674,215 @@
         );
         return d;
       }
-      const lines = $("#lines");
-      lines.style.opacity = 1;
-      bigLine(lines, "You have an idea.", T.l1, T.l2);
-      bigLine(lines, "Or a prototype.", T.l2, T.l3);
-      bigLine(lines, "Or an app that’s stuck<br>before launch.", T.l3, T.l4);
-      bigLine(lines, "The work speaks first.", T.l4, T.montage, { accent: true });
-
-      // ---- montage ----
-      const montage = $("#montage"),
-        blooms = $("#blooms");
-      function group(p, idx, start, len) {
-        const g = el("div", "group");
-        g.style.setProperty("--p", p.accent);
-        g.innerHTML = `
-    <div class="shots"></div>
-    <div class="scrim"></div>
-    <div class="num"><b>0${idx + 1}</b> / 07</div>
-    <div class="card">
-      <div class="bar"></div>
-      <div>
-        <div class="mask"><div class="name">${p.name}</div></div>
-        <div class="mask"><div class="tag">${p.tag}</div></div>
-      </div>
-    </div>
-    <div class="prog"><i></i></div>`;
-        montage.appendChild(g);
-        anim(g, [{ opacity: 0 }, { opacity: 1 }], { at: start, dur: 1 });
-        anim(g, [{ opacity: 1 }, { opacity: 0 }], { at: start + len - 1, dur: 1 });
-        const cardAt = start + (len > PRODUCT_LEN ? 3100 : 420),
-        cardOut = len > PRODUCT_LEN ? start + len - 520 : start + SHOT; // products drop the card at the cut
-        anim($(".bar", g), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], {
-          at: cardAt,
+      const footage = $("#footage"),
+        blooms = $("#blooms"),
+        captions = $("#captions");
+      function bloomOut(accent, focus, at) {
+        const b = el("div", "bloom");
+        b.style.background = `radial-gradient(circle at ${focus}, #fff 0%, ${accent} 22%, ${accent}00 70%)`;
+        blooms.appendChild(b);
+        anim(b, [{ opacity: 0 }, { opacity: 1 }], { at: at - 420, dur: 420, easing: "ease-in" });
+        anim(b, [{ opacity: 1 }, { opacity: 0 }], { at, dur: 420, easing: "ease-out" });
+      }
+      function caption(html, at, end) {
+        const c = el(
+          "div",
+          "cap",
+          `<div class="bar"></div><div class="mask"><div class="txt">${html}</div></div>`,
+        );
+        captions.appendChild(c);
+        anim($(".bar", c), [{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], {
+          at,
           dur: 600,
           easing: EASE_OUT,
         });
-        anim($(".name", g), [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], {
-          at: cardAt + 40,
-          dur: 700,
-          easing: EASE_OUT,
-        });
-        anim($(".tag", g), [{ transform: "translateY(120%)" }, { transform: "translateY(0)" }], {
-          at: cardAt + 220,
-          dur: 700,
+        anim($(".txt", c), [{ transform: "translateY(110%)" }, { transform: "translateY(0)" }], {
+          at: at + 40,
+          dur: 760,
           easing: EASE_OUT,
         });
         anim(
-          $(".num", g),
-          [
-            { opacity: 0, transform: "translateX(20px)" },
-            { opacity: 1, transform: "translateX(0)" },
-          ],
-          { at: cardAt + 200, dur: 500, easing: EASE_OUT },
-        );
-        anim(
-          $(".card", g),
+          c,
           [
             { opacity: 1, transform: "translateY(0)" },
             { opacity: 0, transform: "translateY(-30px)" },
           ],
-          { at: cardOut, dur: 320, easing: EASE_IN },
+          { at: end - 380, dur: 320, easing: EASE_IN },
         );
-        anim($(".num", g), [{ opacity: 1 }, { opacity: 0 }], { at: cardOut, dur: 320 });
-        anim($(".prog i", g), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-          at: start,
-          dur: len,
-        });
-        // the bloom we exit through (white core, product-colored halo), on top of everything
-        const b = el("div", "bloom");
-        b.style.background = `radial-gradient(circle at ${p.focusOut || "50% 50%"}, #fff 0%, ${p.accent} 22%, ${p.accent}00 70%)`;
-        blooms.appendChild(b);
-        anim(b, [{ opacity: 0 }, { opacity: 1 }], {
-          at: start + len - 520,
-          dur: 520,
-          easing: "ease-in",
-        });
-        anim(b, [{ opacity: 1 }, { opacity: 0 }], {
-          at: start + len,
-          dur: 460,
-          easing: "ease-out",
-        });
-        return g;
-      }
-      function stillShot(g, s, at, len, { first, last }) {
-        const sh = el("div", "shot");
-        sh.innerHTML =
-          (s.contain ? `<div class="bd" style="background-image:url('${s.img}')"></div>` : "") +
-          `<div class="img${s.contain ? " contain" : ""}" style="background-image:url('${s.img}');transform-origin:${s.focus}"></div>`;
-        $(".shots", g).appendChild(sh);
-        anim(sh, [{ opacity: 0 }, { opacity: 1 }], { at, dur: 1 });
-        anim(sh, [{ opacity: 1 }, { opacity: 0 }], { at: at + len - 1, dur: 1 });
-        const img = $(".img", sh);
-        if (first) {
-          // we arrive out of the previous product's bloom: settle from a big zoom
-          anim(
-            img,
-            [
-              { transform: "scale(1.9)", filter: "blur(14px)" },
-              { transform: "scale(1.08)", filter: "blur(0px)" },
-            ],
-            { at, dur: 1150, easing: EASE_OUT },
-          );
-          anim(img, [{ transform: "scale(1.08)" }, { transform: "scale(1.13)" }], {
-            at: at + 1150,
-            dur: len - 1150,
-          });
-        } else {
-          anim(img, [{ transform: "scale(1.04)" }, { transform: "scale(1.15)" }], {
-            at,
-            dur: len - 520,
-          });
-          anim($("#flash"), [{ opacity: 0.35 }, { opacity: 0 }], {
-            at,
-            dur: 140,
-            easing: "ease-out",
-          });
-        }
-        if (last)
-          anim(
-            img,
-            [
-              { transform: "scale(1.15)", filter: "blur(0px)" },
-              { transform: "scale(3.6)", filter: "blur(14px)" },
-            ],
-            { at: at + len - 520, dur: 520, easing: EASE_IN },
-          );
       }
 
-      // Paradox: the real homepage demo, driven on a virtual clock (see seekLive)
-      const pg = group(PARADOX, 0, T.montage, PARADOX_LEN);
-      const live = el("div", "shot live");
-      live.innerHTML = `<div class="wrap" style="transform-origin:50% 52%"><iframe id="paradox" title="Paradox"></iframe></div>`;
-      $(".shots", pg).appendChild(live);
-      anim(live, [{ opacity: 0 }, { opacity: 1 }], { at: T.montage, dur: 1 });
+      // ---- Paradox: the real homepage demo on a virtual clock (see seekLive) ----
+      const pg = el("div", "group");
+      pg.innerHTML = `<div class="shot live"><div class="wrap" style="transform-origin:50% 52%"><iframe id="paradox" title="Paradox"></iframe></div></div>`;
+      footage.appendChild(pg);
+      anim(pg, [{ opacity: 0 }, { opacity: 1 }], { at: T.paradox, dur: 1 });
+      anim(pg, [{ opacity: 1 }, { opacity: 0 }], { at: T.paradox + PARADOX_LEN - 1, dur: 1 });
+      anim($(".shot", pg), [{ opacity: 0 }, { opacity: 1 }], { at: T.paradox, dur: 1 });
       anim(
-        $(".wrap", live),
+        $(".wrap", pg),
         [
           { transform: "scale(1)", filter: "blur(0px)" },
           { transform: "scale(1.9)", filter: "blur(12px)" },
         ],
-        { at: T.montage + PARADOX_LEN - 900, dur: 900, easing: EASE_IN },
+        { at: T.paradox + PARADOX_LEN - 800, dur: 800, easing: EASE_IN },
       );
       anim($("#flash"), [{ opacity: 0.9 }, { opacity: 0 }], {
-        at: T.montage,
+        at: T.paradox,
         dur: 260,
         easing: "ease-out",
       });
+      bloomOut(PARADOX.accent, PARADOX.focusOut, T.paradox + PARADOX_LEN);
+      // the thesis, over the galaxy once its intro text has gone
+      caption("From idea<br>to production.", T.paradox + 3100, T.paradox + PARADOX_LEN);
       const LIVE_CUES = [
         {
-          at: 3700,
+          at: 2600,
           run: (P) => {
             const n = P.getNodeById("ninth");
-            if (n) P.flyTo(n.x, n.y - 40, 0.95, 1500, "out");
+            if (n) P.flyTo(n.x, n.y - 40, 0.95, 1300, "out");
           },
         },
-        { at: 5500, run: (P) => P.flyTo(0, 0, 4.6, 1900, "in") },
+        { at: 4000, run: (P) => P.flyTo(0, 0, 4.6, 1600, "in") },
       ];
 
-      PRODUCTS.forEach((p, i) => {
-        const start = T.products + i * PRODUCT_LEN;
-        p.focusOut = p.shots[1].focus;
-        const g = group(p, i + 1, start, PRODUCT_LEN);
-        stillShot(g, p.shots[0], start, SHOT, { first: true, last: false });
-        stillShot(g, p.shots[1], start + SHOT, SHOT, { first: false, last: true });
-      });
-
-      // ---- stingers + status ----
-      const st = $("#stingers");
-      st.style.opacity = 1;
-      bigLine(st, "Seven products.", T.s1, T.s2);
-      bigLine(st, "Designed and built<br>end to end.", T.s2, T.status);
-      anim($("#status"), [{ opacity: 0 }, { opacity: 1 }], { at: T.status, dur: 1 });
-      anim($("#status"), [{ opacity: 1 }, { opacity: 0 }], { at: T.mosaic - 250, dur: 250 });
-      [...$("#status .row").children].forEach((c, i) => {
-        const at = T.status + 80 + i * 260;
-        if (c.tagName === "I")
+      // ---- captured footage ----
+      const CLIP_ELS = [];
+      GROUPS.forEach((g, gi) => {
+        if (g.caption) caption(g.caption, g.start + 500, g.start + g.len);
+        g.clips.forEach((c, ci) => {
+          const d = el("div", "clip");
+          d.style.setProperty("--p", c.accent);
+          d.innerHTML = `<div class="grid"></div><div class="card"><canvas></canvas></div><div class="label">${c.label}</div>`;
+          footage.appendChild(d);
+          c.el = d;
+          c.canvas = $("canvas", d);
+          c.frames = [];
+          CLIP_ELS.push(c);
+          const end = c.start + c.len,
+            first = ci === 0,
+            last = ci === g.clips.length - 1;
+          anim(d, [{ opacity: 0 }, { opacity: 1 }], { at: c.start, dur: 1 });
+          anim(d, [{ opacity: 1 }, { opacity: 0 }], { at: end - 1, dur: 1 });
+          const card = $(".card", d),
+            dir = (gi + ci) % 2 ? 1 : -1;
+          // arrive (out of a bloom: from deep zoom; on a cut: from a small push) then drift in perspective
+          if (first)
+            anim(
+              card,
+              [
+                { transform: "translate(-50%,-50%) scale(1.7)", filter: "blur(14px)" },
+                { transform: "translate(-50%,-50%) scale(1.0)", filter: "blur(0px)" },
+              ],
+              { at: c.start, dur: 1000, easing: EASE_OUT },
+            );
+          else
+            anim(
+              card,
+              [
+                { transform: "translate(-50%,-50%) scale(.94)", filter: "blur(4px)" },
+                { transform: "translate(-50%,-50%) scale(1.0)", filter: "blur(0px)" },
+              ],
+              { at: c.start, dur: 500, easing: EASE_OUT },
+            );
+          const driftAt = c.start + (first ? 1000 : 500);
           anim(
-            c,
+            card,
             [
-              { opacity: 0, transform: "scale(0)" },
-              { opacity: 1, transform: "scale(1)" },
+              { transform: `translate(-50%,-50%) scale(1.0) rotateY(${dir * 4}deg) rotateX(2deg)` },
+              {
+                transform: `translate(-50%,-50%) scale(1.07) rotateY(${dir * -3}deg) rotateX(-1deg)`,
+              },
             ],
-            { at, dur: 400, easing: EASE_OUT },
+            { at: driftAt, dur: end - driftAt - (last ? 420 : 0) },
           );
-        else
+          if (last) {
+            anim(
+              card,
+              [
+                { transform: `translate(-50%,-50%) scale(1.07)`, filter: "blur(0px)" },
+                { transform: `translate(-50%,-50%) scale(3.4)`, filter: "blur(14px)" },
+              ],
+              { at: end - 420, dur: 420, easing: EASE_IN },
+            );
+            bloomOut(c.accent, "50% 50%", end);
+          } else {
+            anim($("#flash"), [{ opacity: 0.3 }, { opacity: 0 }], {
+              at: end,
+              dur: 140,
+              easing: "ease-out",
+            });
+          }
           anim(
-            c,
+            $(".label", d),
             [
-              { opacity: 0, transform: "translateY(24px)" },
+              { opacity: 0, transform: "translateY(-12px)" },
               { opacity: 1, transform: "translateY(0)" },
             ],
-            { at, dur: 600, easing: EASE_OUT },
+            { at: c.start + 300, dur: 500, easing: EASE_OUT },
           );
+          anim($(".label", d), [{ opacity: 1 }, { opacity: 0 }], { at: end - 300, dur: 200 });
+        });
+      });
+      function drawClips(ms) {
+        for (const c of CLIP_ELS) {
+          if (ms < c.start - 50 || ms > c.start + c.len + 50 || !c.frames.length) continue;
+          const i = clamp(Math.floor(((ms - c.start) / 1000) * FPS), 0, c.use - 1);
+          if (c.drawn === i) continue;
+          const img = c.frames[i];
+          if (!img) continue;
+          // the card follows the frame's own size (a fragment can swap in a smaller card)
+          if (c.canvas.width !== img.naturalWidth || c.canvas.height !== img.naturalHeight) {
+            c.canvas.width = img.naturalWidth;
+            c.canvas.height = img.naturalHeight;
+            c.card.style.width = `${Math.round((img.naturalWidth / 2) * c.scale)}px`;
+            c.card.style.height = `${Math.round((img.naturalHeight / 2) * c.scale)}px`;
+          }
+          c.canvas.getContext("2d").drawImage(img, 0, 0);
+          c.drawn = i;
+        }
+      }
+      async function loadClips() {
+        await Promise.all(
+          CLIP_ELS.map(async (c) => {
+            const meta = await fetch(`/scripts/trailer/clips/${c.id}/clip.json`).then((r) => r.json());
+            c.use = Math.min(c.use, meta.frames);
+            c.card = $(".card", c.el);
+            // fit the card's largest frame into the right-hand stage; captured at 2×
+            c.scale = Math.min(900 / (meta.width / 2), 800 / (meta.height / 2));
+            c.frames = await Promise.all(
+              Array.from(
+                { length: c.use },
+                (_, i) =>
+                  new Promise((res, rej) => {
+                    const im = new Image();
+                    im.onload = () => res(im);
+                    im.onerror = () => rej(new Error(`frame ${i + 1} of ${c.id}`));
+                    im.src = `/scripts/trailer/clips/${c.id}/${String(i + 1).padStart(4, "0")}.webp`;
+                  }),
+              ),
+            );
+            await Promise.all(c.frames.slice(0, 2).map((im) => im.decode().catch(() => {})));
+          }),
+        );
+      }
+
+      // ---- stinger, mosaic, logo ----
+      const st = $("#stingers");
+      st.style.opacity = 1;
+      bigLine(st, "Let’s build yours.", T.stinger, T.mosaic, { accent: true });
+      anim($("#flash"), [{ opacity: 0.5 }, { opacity: 0 }], {
+        at: T.stinger,
+        dur: 200,
+        easing: "ease-out",
       });
 
-      // ---- mosaic ----
       const plane = $("#mosaic .plane");
       MOSAIC.forEach((src) => {
         const t = el("div", "tile");
         t.style.backgroundImage = `url('${src}')`;
         plane.appendChild(t);
       });
-      anim($("#mosaic"), [{ opacity: 0 }, { opacity: 1 }], { at: T.mosaic, dur: 350 });
+      anim($("#mosaic"), [{ opacity: 0 }, { opacity: 1 }], { at: T.mosaic, dur: 300 });
       anim($("#mosaic"), [{ opacity: 1 }, { opacity: 0 }], { at: T.logo, dur: 1 });
       anim(
         plane,
@@ -911,12 +893,11 @@
         { at: T.mosaic, dur: T.logo - T.mosaic, easing: "cubic-bezier(.5,0,.9,.4)" },
       );
       anim($("#mosaic .fade"), [{ opacity: 0 }, { opacity: 0.85 }], {
-        at: T.logo - 900,
-        dur: 900,
+        at: T.logo - 800,
+        dur: 800,
         easing: "ease-in",
       });
 
-      // ---- logo ----
       anim($("#logo"), [{ opacity: 0 }, { opacity: 1 }], { at: T.logo, dur: 1 });
       anim($("#flash"), [{ opacity: 1 }, { opacity: 0 }], {
         at: T.logo,
@@ -1005,8 +986,6 @@
         at: T.logo + 1400,
         dur: T.end - T.logo - 1400,
       });
-
-      // ---- fade out ----
       anim($("#fade"), [{ opacity: 0 }, { opacity: 1 }], {
         at: T.fadeOut,
         dur: T.end - T.fadeOut,
@@ -1103,7 +1082,7 @@
           w.__setVT(0);
         }
         while (liveVT < target) {
-          liveVT = Math.min(target, liveVT + 1000 / 30);
+          liveVT = Math.min(target, liveVT + 1000 / FPS);
           while (cueIdx < LIVE_CUES.length && LIVE_CUES[cueIdx].at <= liveVT) {
             try {
               LIVE_CUES[cueIdx].run(w.PARADOX);
@@ -1119,17 +1098,17 @@
       // ---- scrub API for the renderer ----
       window.seek = (ms) => {
         for (const a of anims) a.currentTime = ms;
-        seekLive(ms - T.montage);
+        seekLive(ms - T.paradox);
+        drawClips(ms);
         drawGrain(Math.round(ms));
       };
 
-      // ---- readiness: fonts + every image decoded + the live demo ----
-      const urls = [...PRODUCTS.flatMap((p) => p.shots.map((s) => s.img)), ...MOSAIC];
+      // ---- readiness: fonts + mosaic images + the live demo + every captured frame ----
       window.__ready = Promise.all([
         document.fonts.load('800 100px "Manrope"'),
         document.fonts.load('500 30px "Inter"'),
         document.fonts.load('500 24px "Spline Sans Mono"'),
-        ...urls.map(
+        ...MOSAIC.map(
           (u) =>
             new Promise((res, rej) => {
               const im = new Image();
@@ -1139,6 +1118,7 @@
             }),
         ),
         buildLive(),
+        loadClips(),
       ]).then(() => {
         window.seek(0);
         return true;

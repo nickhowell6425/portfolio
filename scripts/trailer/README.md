@@ -1,6 +1,6 @@
 # Full Stack Technologies — trailer
 
-A 55-second, movie-trailer-style brand video built from the site's own assets:
+A 47-second, movie-trailer-style brand video built from the site's own assets:
 the brand kit (orange `#F7931A` on near-black, Inter + Manrope, the stacked-S
 mark), the seven product showcases under `public/showcase/`, the Paradox demo build under
 `public/demos/paradox/`, and the copy in `lib/content.ts`. Everything renders from code, so re-cutting it is an edit, not a
@@ -9,12 +9,15 @@ re-shoot.
 | File           | What it is                                                                                      |
 | -------------- | ----------------------------------------------------------------------------------------------- |
 | `trailer.html` | The composition: a 1920×1080 stage whose every motion is a Web Animation, scrubbable by ms.     |
+| `capture.mjs`  | Runs the live site on a virtual clock and captures each fragment interaction as a 30 fps, 2× frame sequence. |
 | `score.mjs`    | Synthesizes the soundtrack (drone, hits on the text beats, montage ticks, riser, pad) to WAV.   |
 | `render.mjs`   | Serves the repo, scrubs the timeline frame by frame in headless Chromium, pipes PNGs to ffmpeg. |
 
 ## Render
 
 ```bash
+pnpm build && pnpm start -p 3100        # the footage comes from the real site
+node scripts/trailer/capture.mjs        # writes scripts/trailer/clips/<id>/NNNN.webp
 node scripts/trailer/score.mjs          # writes scripts/trailer/score.wav
 node scripts/trailer/render.mjs out.mp4 # 1920×1080, 30 fps, H.264 + AAC
 ```
@@ -35,9 +38,15 @@ skip the play button.
 
 - Timings live in the `T` map near the top of the script in `trailer.html`; the beat
   times in `score.mjs` mirror them, so change both.
-- Products, taglines, accents and their two screens are the `PRODUCTS` array (`focus` is
-  the point each dive zooms into; `contain` frames a portrait phone screen instead of
-  cropping it); the mosaic before the logo reveal is `MOSAIC`.
+- The montage is `GROUPS`: each group is one caption (what we do for you) over one or
+  two captured clips, named only by a small mono label. `use` trims a clip to its first
+  N frames; the timeline (`T`) is derived from the clip lengths, and `score.mjs` mirrors
+  the same frame counts.
+- Clips come from `capture.mjs`: it installs the same virtual-clock shim into the running
+  site before any page script, scrolls a product page to the fragment, mounts it, drives
+  the interaction (clicks, typing) at fixed frame indices, and screenshots the card at 2×.
+  Playwright's own main-world waits would hang under the frozen rAF, so the script polls
+  from Node and clicks with `force`. Add a clip by adding an entry to `CLIPS` there.
 - Paradox is not a screenshot: its real homepage demo runs in an iframe on a virtual
   clock. `buildLive()` injects a shim ahead of the demo's scripts so `performance.now`,
   `Date.now`, `requestAnimationFrame` and timers advance only when `seek()` steps the
