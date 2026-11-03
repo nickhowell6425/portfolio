@@ -12,10 +12,11 @@ const L = new Float64Array(N),
   R = new Float64Array(N);
 
 // beats (seconds) — mirror T in trailer.html (it derives these from the clip list)
-const PARADOX = 1.4, PARADOX_LEN = 5.6;
 const FPS = 30;
+const OPEN = 1.2, FLAP = 100; // Timetrack's key sign-in types itself out to ACCEPTED
+const PARADOX = OPEN + FLAP / FPS, PARADOX_LEN = 5.6;
 // groups of clips: [frames used]; a caption lands on each group's first clip
-const GROUPS = [[100], [95, 70], [85, 95], [110, 90], [110, 115]];
+const GROUPS = [[100], [70, 85], [95, 110], [110, 90], [115]];
 const CUTS = [], GROUP_STARTS = [];
 let cursor = PARADOX + PARADOX_LEN;
 for (const g of GROUPS) { GROUP_STARTS.push(cursor); for (const f of g) { CUTS.push(cursor); cursor += f / FPS; } }
@@ -173,6 +174,11 @@ function pad(from, to) {
 }
 
 tick(0.15, { amp: 0.25, thump: 0.3 });
+// the key sign-in: a soft cut in, the split-flap's flips, then ACCEPTED
+tick(OPEN, { amp: 0.35, thump: 0.3 });
+for (let t = OPEN + 0.4; t < OPEN + 2.6; t += 0.11) pulse(t, 0.07);
+hit(OPEN + 3.0, { amp: 0.7, tau: 0.9, pitch: 120, drop: 60, noise: 0.2 });
+whoosh(PARADOX, 0.9, 0.35);
 // into the galaxy, drift, then warp through the core
 hit(PARADOX, { amp: 0.9, tau: 1.6, pitch: 80, drop: 42, noise: 0.3 });
 hit(PARADOX + 3.1, { amp: 0.7, tau: 0.9 }); // "From idea to production."

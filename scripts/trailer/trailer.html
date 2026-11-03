@@ -224,11 +224,11 @@
         overflow: hidden;
       }
       .cap .txt {
-        font: 800 76px/1.08 var(--head);
+        font: 800 72px/1.08 var(--head);
         letter-spacing: -0.035em;
         color: var(--text);
         transform: translateY(110%);
-        max-width: 620px;
+        max-width: 700px;
       }
       #captions {
         opacity: 1;
@@ -508,98 +508,46 @@
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
       // ---- the cut ----
-      // Groups: one caption (what we do for you) over one or two captured clips.
-      // `use` trims a clip to its first N frames. Products are named only in the
-      // small mono label; nothing counts them.
+      // Everything after the cold open is a live component. The opening is
+      // Timetrack's key sign-in typing itself out to ACCEPTED; that flash blooms
+      // into the Paradox galaxy, which dives into a timeline; then GROUPS: one
+      // caption (what we do for you) over one or two captured clips. `use` trims
+      // a clip to its first N frames. Products are named only in the small mono
+      // label; nothing counts them.
       const PARADOX_LEN = 5600;
+      const OPENING = {
+        caption: null,
+        clips: [
+          { id: "timetrack-flap", label: "Timetrack · <b>key sign-in</b>", accent: "#ffb454", use: 100, stage: { left: "50%", w: 1380, h: 700 }, arrive: "cut" },
+        ],
+      };
       const GROUPS = [
-        {
-          caption: null,
-          clips: [
-            {
-              id: "paradox-spine",
-              label: "Paradox · <b>interactive timeline</b>",
-              accent: "#3edba6",
-              use: 100,
-            },
-          ],
-        },
-        {
-          caption: "Review your app<br>or AI prototype.",
-          clips: [
-            {
-              id: "timetrack-flap",
-              label: "Timetrack · <b>key sign-in</b>",
-              accent: "#ffb454",
-              use: 95,
-            },
-            {
-              id: "timetrack-dial",
-              label: "Timetrack · <b>day dial</b>",
-              accent: "#ffb454",
-              use: 70,
-            },
-          ],
-        },
-        {
-          caption: "Build the first<br>production release.",
-          clips: [
-            {
-              id: "constellation-rank",
-              label: "Constellation · <b>ranked queue</b>",
-              accent: "#c8f542",
-              use: 85,
-            },
-            { id: "helm-deck", label: "Helm · <b>decision deck</b>", accent: "#ff6b3d", use: 95 },
-          ],
-        },
-        {
-          caption: "Learn to build<br>with AI, hands-on.",
-          clips: [
-            {
-              id: "nemo-launch",
-              label: "Nemo · <b>assemble &amp; launch</b>",
-              accent: "#8979e4",
-              use: 110,
-            },
-            {
-              id: "helm-voice",
-              label: "Helm · <b>people &amp; voice</b>",
-              accent: "#ff6b3d",
-              use: 90,
-            },
-          ],
-        },
-        {
-          caption: "Keep a technical<br>lead on call.",
-          clips: [
-            {
-              id: "snake-grid",
-              label: "Snake n Friends · <b>the grid</b>",
-              accent: "#59f425",
-              use: 110,
-            },
-            {
-              id: "coverly-ask",
-              label: "Coverly · <b>ask your policies</b>",
-              accent: "#3b82f6",
-              use: 115,
-            },
-          ],
-        },
+        { caption: null, clips: [
+          { id: "paradox-spine", label: "Paradox · <b>interactive timeline</b>", accent: "#3edba6", use: 100 } ] },
+        { caption: "Review your app<br>or AI prototype.", clips: [
+          { id: "timetrack-dial", label: "Timetrack · <b>day dial</b>", accent: "#ffb454", use: 70 },
+          { id: "constellation-rank", label: "Constellation · <b>ranked queue</b>", accent: "#c8f542", use: 85 } ] },
+        { caption: "Build the first<br>production release.", clips: [
+          { id: "helm-deck", label: "Helm · <b>decision deck</b>", accent: "#ff6b3d", use: 95 },
+          { id: "snake-grid", label: "Snake n Friends · <b>the grid</b>", accent: "#59f425", use: 110 } ] },
+        { caption: "Learn to build<br>with AI, hands-on.", clips: [
+          { id: "nemo-launch", label: "Nemo · <b>assemble &amp; launch</b>", accent: "#8979e4", use: 110 },
+          { id: "helm-voice", label: "Helm · <b>people &amp; voice</b>", accent: "#ff6b3d", use: 90 } ] },
+        { caption: "Keep a technical<br>lead on call.", clips: [
+          { id: "coverly-ask", label: "Coverly · <b>ask your policies</b>", accent: "#3b82f6", use: 115 } ] },
       ];
-      const T = { paradox: 1400 };
-      T.clips = T.paradox + PARADOX_LEN; // 7000
-      let cursor = T.clips;
-      for (const g of GROUPS) {
-        g.start = cursor;
-        for (const c of g.clips) {
-          c.start = cursor;
-          c.len = Math.round((c.use / FPS) * 1000);
-          cursor += c.len;
-        }
-        g.len = cursor - g.start;
+      function layout(g, start) {
+        g.start = start;
+        let cursor = start;
+        for (const c of g.clips) { c.start = cursor; c.len = Math.round((c.use / FPS) * 1000); cursor += c.len; }
+        g.len = cursor - start;
+        return cursor;
       }
+      const T = { open: 1200 };
+      T.paradox = layout(OPENING, T.open);               // 4533
+      T.clips = T.paradox + PARADOX_LEN;                  // 10133
+      let cursor = T.clips;
+      for (const g of GROUPS) cursor = layout(g, cursor);
       T.stinger = cursor; // ≈ 36000
       T.mosaic = T.stinger + 1800;
       T.logo = T.mosaic + 2400;
@@ -611,32 +559,20 @@
       window.TRAILER_END = T.end;
 
       const PARADOX = { accent: "#3edba6", focusOut: "50% 52%" };
+      // the closing mosaic is component frames too, not screenshots
       const MOSAIC = [
-        "/public/showcase/paradox/timeline.webp",
-        "/public/showcase/timetrack/reports.webp",
-        "/public/showcase/constellation/timeline.webp",
-        "/public/showcase/helm/rules.webp",
-        "/public/showcase/nemo/launch-kits.webp",
-        "/public/showcase/coverly/wallet.webp",
-        "/public/showcase/paradox/explore.webp",
-        "/public/showcase/timetrack/time-log.webp",
-        "/public/showcase/snakenfriends/arena.webp",
-        "/public/showcase/constellation/portal.webp",
-        "/public/showcase/helm/client.webp",
-        "/public/showcase/nemo/lifecycle.webp",
-        "/public/showcase/coverly/review.webp",
-        "/public/showcase/timetrack/dial.webp",
-        "/public/showcase/paradox/branches.webp",
-        "/public/showcase/constellation/queue.webp",
-      ];
-
+        "paradox-spine/0060", "timetrack-dial/0070", "constellation-rank/0085", "helm-deck/0030",
+        "nemo-launch/0030", "coverly-ask/0110", "timetrack-flap/0095", "snake-grid/0060",
+        "helm-voice/0100", "paradox-spine/0020", "helm-deck/0100", "constellation-rank/0010",
+        "timetrack-dial/0010", "nemo-launch/0110", "coverly-ask/0040", "snake-grid/0110",
+      ].map((f) => `/scripts/trailer/clips/${f}.webp`);
       // ---- cold open (short) ----
       anim($("#hairline"), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
         at: 100,
         dur: 1100,
         easing: EASE_OUT,
       });
-      anim($("#hairline"), [{ opacity: 1 }, { opacity: 0 }], { at: T.paradox - 80, dur: 80 });
+      anim($("#hairline"), [{ opacity: 1 }, { opacity: 0 }], { at: T.open - 80, dur: 80 });
       anim(
         $("#presents .kicker"),
         [
@@ -646,7 +582,7 @@
         { at: 250, dur: 1000, easing: EASE_OUT },
       );
       anim($("#presents .kicker"), [{ opacity: 1 }, { opacity: 0 }], {
-        at: T.paradox - 80,
+        at: T.open - 80,
         dur: 80,
       });
 
@@ -747,7 +683,7 @@
 
       // ---- captured footage ----
       const CLIP_ELS = [];
-      GROUPS.forEach((g, gi) => {
+      [OPENING, ...GROUPS].forEach((g, gi) => {
         if (g.caption) caption(g.caption, g.start + 500, g.start + g.len);
         g.clips.forEach((c, ci) => {
           const d = el("div", "clip");
@@ -757,9 +693,11 @@
           c.el = d;
           c.canvas = $("canvas", d);
           c.frames = [];
+          c.stage = c.stage || { left: "65%", w: 900, h: 800 };
+          $(".card", d).style.left = c.stage.left;
           CLIP_ELS.push(c);
           const end = c.start + c.len,
-            first = ci === 0,
+            first = ci === 0 && c.arrive !== "cut",
             last = ci === g.clips.length - 1;
           anim(d, [{ opacity: 0 }, { opacity: 1 }], { at: c.start, dur: 1 });
           anim(d, [{ opacity: 1 }, { opacity: 0 }], { at: end - 1, dur: 1 });
@@ -848,7 +786,7 @@
             c.use = Math.min(c.use, meta.frames);
             c.card = $(".card", c.el);
             // fit the card's largest frame into the right-hand stage; captured at 2×
-            c.scale = Math.min(900 / (meta.width / 2), 800 / (meta.height / 2));
+            c.scale = Math.min(c.stage.w / (meta.width / 2), c.stage.h / (meta.height / 2));
             c.frames = await Promise.all(
               Array.from(
                 { length: c.use },

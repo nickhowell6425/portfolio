@@ -38,7 +38,8 @@ skip the play button.
 
 - Timings live in the `T` map near the top of the script in `trailer.html`; the beat
   times in `score.mjs` mirror them, so change both.
-- The montage is `GROUPS`: each group is one caption (what we do for you) over one or
+- The cut opens on `OPENING` (Timetrack's key sign-in typing itself out to ACCEPTED),
+  blooms into the live Paradox galaxy and dives into a timeline, then runs `GROUPS`: each group is one caption (what we do for you) over one or
   two captured clips, named only by a small mono label. `use` trims a clip to its first
   N frames; the timeline (`T`) is derived from the clip lengths, and `score.mjs` mirrors
   the same frame counts.
