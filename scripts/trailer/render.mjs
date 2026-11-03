@@ -94,7 +94,7 @@ if (STILLS) mkdirSync(STILLS, { recursive: true });
 const t0 = Date.now();
 for (let i = 0; i < frames; i++) {
   const ms = START + (i * 1000) / FPS;
-  await page.evaluate((t) => window.seek(t), ms);
+  await page.evaluate((t) => { window.seek(t); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, ms);
   const png = await page.screenshot({ type: "png", animations: "allow", caret: "hide" });
   if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once("drain", r));
   if (STILLS && i % Math.round(FPS) === 0)
