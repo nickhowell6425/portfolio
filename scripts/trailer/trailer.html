@@ -18,12 +18,6 @@
         font-weight: 200 800;
         font-display: block;
       }
-      @font-face {
-        font-family: "Spline Sans Mono";
-        src: url("/app/fonts/SplineSansMono-Variable.woff2") format("woff2");
-        font-weight: 400 700;
-        font-display: block;
-      }
 
       :root {
         --text: #fafaf7;
@@ -33,7 +27,6 @@
         --ink: #171717;
         --sans: "Inter", system-ui, sans-serif;
         --head: "Manrope", "Inter", system-ui, sans-serif;
-        --mono: "Spline Sans Mono", ui-monospace, monospace;
       }
       * {
         box-sizing: border-box;
@@ -70,7 +63,6 @@
         place-items: center;
         text-align: center;
       }
-
       #backdrop {
         opacity: 1;
         background:
@@ -101,40 +93,44 @@
         box-shadow: 0 0 24px rgba(247, 147, 26, 0.6);
       }
 
-      /* ---- big lines ---- */
-      .line {
-        grid-area: 1 / 1;
-        font: 800 112px/1.06 var(--head);
-        letter-spacing: -0.035em;
-        max-width: 1500px;
-        color: var(--text);
-        opacity: 0;
-        will-change: transform, filter, opacity;
-      }
-      .line.accent {
-        color: var(--accent);
-      }
-
-      /* ---- footage ---- */
-      .group {
+      /* ---- you, inside the apps ---- */
+      .step {
         position: absolute;
         inset: 0;
         opacity: 0;
         overflow: hidden;
         background: #000;
       }
-      .shot {
+      .step .bd {
         position: absolute;
-        inset: 0;
-        opacity: 0;
-        overflow: hidden;
+        left: -10%;
+        top: -10%;
+        width: 120%;
+        height: 120%;
+        filter: blur(46px) brightness(0.45) saturate(1.2);
       }
-      .shot .wrap {
+      .step .cam {
         position: absolute;
         inset: 0;
         will-change: transform, filter;
       }
-      .shot iframe {
+      .step .app {
+        position: absolute;
+      }
+      .step .scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(0deg, rgba(8, 8, 9, 0.75) 0%, rgba(8, 8, 9, 0) 34%),
+          linear-gradient(90deg, rgba(8, 8, 9, 0.55) 0%, rgba(8, 8, 9, 0) 40%);
+        opacity: 0;
+      }
+      .step .live {
+        position: absolute;
+        inset: 0;
+      }
+      .step iframe {
         position: absolute;
         inset: 0;
         width: 1920px;
@@ -143,97 +139,66 @@
         pointer-events: none;
         background: #000;
       }
-      /* a captured clip: dark space, the product's glow, the live card floating in perspective */
-      .clip {
+      .cursor {
         position: absolute;
-        inset: 0;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 0;
         opacity: 0;
-        overflow: hidden;
-        perspective: 2400px;
-        background:
-          radial-gradient(
-            1100px 700px at 50% 48%,
-            color-mix(in oklab, var(--p) 22%, transparent),
-            transparent 70%
-          ),
-          linear-gradient(#0a0a0b, #121214);
+        will-change: transform;
       }
-      .clip .grid {
+      .cursor svg {
         position: absolute;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(250, 250, 247, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(250, 250, 247, 0.04) 1px, transparent 1px);
-        background-size: 120px 120px;
-        background-position: center;
-        mask-image: radial-gradient(60% 60% at 50% 50%, #000 20%, transparent 100%);
+        left: -2px;
+        top: -2px;
+        width: 30px;
+        height: 30px;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
       }
-      .clip .card {
+      .cursor .ring {
         position: absolute;
-        left: 65%;
-        top: 50%;
-        transform-style: preserve-3d;
-        will-change: transform, filter;
-        border-radius: 22px;
-        overflow: hidden;
-        box-shadow:
-          0 60px 120px -30px rgba(0, 0, 0, 0.9),
-          0 0 0 1px rgba(250, 250, 247, 0.08),
-          0 0 90px -20px color-mix(in oklab, var(--p) 55%, transparent);
-        background: #000;
-      }
-      .clip .card canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-      .clip .label {
-        position: absolute;
-        left: 140px;
-        top: 110px;
-        font: 500 22px/1 var(--mono);
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--faint);
+        left: -22px;
+        top: -22px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid #fff;
         opacity: 0;
+        box-shadow: 0 0 18px rgba(255, 255, 255, 0.7);
       }
-      .clip .label b {
-        color: var(--p);
-        font-weight: 600;
-      }
+
       /* lower-third caption: what we do for you */
       .cap {
         position: absolute;
-        left: 140px;
-        bottom: 140px;
+        left: 110px;
+        bottom: 84px;
         display: grid;
-        grid-template-columns: 8px 1fr;
-        column-gap: 34px;
+        grid-template-columns: 6px 1fr;
+        column-gap: 22px;
         opacity: 1;
       }
       .cap .bar {
-        width: 8px;
+        width: 7px;
         height: 100%;
         background: var(--accent);
         transform-origin: top;
         transform: scaleY(0);
         border-radius: 2px;
-        box-shadow: 0 0 28px var(--accent);
+        box-shadow: 0 0 24px var(--accent);
       }
       .cap .mask {
         overflow: hidden;
       }
       .cap .txt {
-        font: 800 72px/1.08 var(--head);
-        letter-spacing: -0.035em;
+        font: 800 46px/1.12 var(--head);
+        letter-spacing: -0.025em;
         color: var(--text);
         transform: translateY(110%);
-        max-width: 700px;
+        max-width: 640px;
+        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.7);
       }
-      #captions {
-        opacity: 1;
-        pointer-events: none;
-      }
+      #captions,
       #blooms {
         opacity: 1;
         pointer-events: none;
@@ -250,46 +215,19 @@
         mix-blend-mode: screen;
       }
 
-      /* ---- mosaic ---- */
-      #mosaic {
+      /* ---- stinger + logo ---- */
+      .line {
+        grid-area: 1 / 1;
+        font: 800 112px/1.06 var(--head);
+        letter-spacing: -0.035em;
+        max-width: 1500px;
+        color: var(--text);
         opacity: 0;
-        perspective: 2200px;
-        overflow: hidden;
-        background: #0b0b0c;
+        will-change: transform, filter, opacity;
       }
-      #mosaic .plane {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 3200px;
-        margin: -1000px 0 0 -1600px;
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 40px;
-        transform-style: preserve-3d;
-        will-change: transform;
+      .line.accent {
+        color: var(--accent);
       }
-      #mosaic .tile {
-        aspect-ratio: 16 / 10;
-        background-size: cover;
-        background-position: center top;
-        border-radius: 14px;
-        border: 1px solid rgba(250, 250, 247, 0.12);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-      }
-      #mosaic .dim {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(60% 60% at 50% 50%, transparent 20%, #0b0b0c 100%);
-      }
-      #mosaic .fade {
-        position: absolute;
-        inset: 0;
-        background: #0b0b0c;
-        opacity: 0;
-      }
-
-      /* ---- logo ---- */
       #logo {
         opacity: 0;
       }
@@ -303,10 +241,6 @@
         width: 340px;
         height: 340px;
         overflow: visible;
-        filter: drop-shadow(0 0 0 rgba(247, 147, 26, 0));
-      }
-      #mark path {
-        will-change: transform, opacity;
       }
       #glow {
         position: absolute;
@@ -417,7 +351,6 @@
   <body>
     <div id="stage">
       <div id="backdrop" class="layer"></div>
-
       <div id="presents" class="layer center">
         <div id="hairline"></div>
         <div class="kicker">Full Stack Technologies</div>
@@ -427,14 +360,7 @@
       <div id="captions" class="layer"></div>
       <div id="blooms" class="layer"></div>
       <div id="flash" class="layer"></div>
-
       <div class="layer center" id="stingers"></div>
-
-      <div id="mosaic" class="layer">
-        <div class="plane"></div>
-        <div class="dim"></div>
-        <div class="fade"></div>
-      </div>
 
       <div id="logo" class="layer center">
         <div id="glow"></div>
@@ -481,16 +407,19 @@
 
     <script>
       // ============================================================
-      // Timeline. Everything is a Web Animation with fill:"forwards" (base CSS is
-      // each element's hidden state), so the renderer can scrub to any millisecond
-      // deterministically. Paradox's homepage runs live in an iframe on a virtual
-      // clock; every other product is footage captured from the running site
-      // (scripts/trailer/capture.mjs) and drawn frame by frame onto a canvas.
+      // One continuous run through the apps, in first person. Every step is a
+      // live component captured from the running site (scripts/trailer/capture.mjs)
+      // drawn full-frame, with the cursor that drives it; the element you click
+      // last is what the camera zooms through into the next app. Paradox's galaxy
+      // is the real homepage demo on a virtual clock. Everything is a Web
+      // Animation with fill:"forwards", so the renderer can scrub to any ms.
       // ============================================================
       const RENDER = new URLSearchParams(location.search).has("render");
       const EASE_OUT = "cubic-bezier(.16,1,.3,1)";
       const EASE_IN = "cubic-bezier(.7,0,1,.55)";
-      const FPS = 30;
+      const FPS = 30,
+        W = 1920,
+        H = 1080;
       const anims = [];
       function anim(el, keyframes, { at = 0, dur = 500, easing = "linear" } = {}) {
         const a = el.animate(keyframes, { delay: at, duration: dur, easing, fill: "forwards" });
@@ -506,119 +435,55 @@
         return e;
       };
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const CURSOR_SVG = `<svg viewBox="0 0 24 24"><path d="M5 3l14 9.2-6.3 1.1 3.6 6.4-2.4 1.3-3.6-6.4L5 19z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 
-      // ---- the cut ----
-      // Everything after the cold open is a live component. The opening is
-      // Timetrack's key sign-in typing itself out to ACCEPTED; that flash blooms
-      // into the Paradox galaxy, which dives into a timeline; then GROUPS: one
-      // caption (what we do for you) over one or two captured clips. `use` trims
-      // a clip to its first N frames. Products are named only in the small mono
-      // label; nothing counts them.
-      const PARADOX_LEN = 5600;
-      const OPENING = {
-        caption: null,
-        clips: [
-          { id: "timetrack-flap", label: "Timetrack · <b>key sign-in</b>", accent: "#ffb454", use: 100, stage: { left: "50%", w: 1380, h: 700 }, arrive: "cut" },
-        ],
-      };
-      const GROUPS = [
-        { caption: null, clips: [
-          { id: "paradox-spine", label: "Paradox · <b>interactive timeline</b>", accent: "#3edba6", use: 100 } ] },
-        { caption: "Review your app<br>or AI prototype.", clips: [
-          { id: "timetrack-dial", label: "Timetrack · <b>day dial</b>", accent: "#ffb454", use: 70 },
-          { id: "constellation-rank", label: "Constellation · <b>ranked queue</b>", accent: "#c8f542", use: 85 } ] },
-        { caption: "Build the first<br>production release.", clips: [
-          { id: "helm-deck", label: "Helm · <b>decision deck</b>", accent: "#ff6b3d", use: 95 },
-          { id: "snake-grid", label: "Snake n Friends · <b>the grid</b>", accent: "#59f425", use: 110 } ] },
-        { caption: "Learn to build<br>with AI, hands-on.", clips: [
-          { id: "nemo-launch", label: "Nemo · <b>assemble &amp; launch</b>", accent: "#8979e4", use: 110 },
-          { id: "helm-voice", label: "Helm · <b>people &amp; voice</b>", accent: "#ff6b3d", use: 90 } ] },
-        { caption: "Keep a technical<br>lead on call.", clips: [
-          { id: "coverly-ask", label: "Coverly · <b>ask your policies</b>", accent: "#3b82f6", use: 115 } ] },
+      // ---- the journey ----
+      // Order matters: each step's last pointer target is the doorway into the next.
+      // A step with `live` is the Paradox homepage demo (camera cues in LIVE_CUES).
+      const EXIT_MS = 480; // the zoom through the doorway
+      const ARRIVE_MS = 900; // settling into the next app
+      const JOURNEY = [
+        { id: "tt-signin", accent: "#ffb454" }, // you type the key; ACCEPTED; the session opens
+        { live: true, accent: "#3edba6", len: 5600, caption: "From idea<br>to production." }, // the universe; into a timeline
+        { id: "px-spine", accent: "#3edba6" }, // the timeline itself; take the tour
+        { id: "tt-dial", accent: "#ffb454", caption: "Review your app<br>or AI prototype." }, // the command center; click into a client
+        { id: "cn-rank", accent: "#c8f542" }, // that client's queue; open the top issue
+        { id: "hm-deck", accent: "#ff6b3d", caption: "Build the first<br>production release." }, // one decision at a time
+        { id: "nm-launch", accent: "#8979e4", caption: "Learn to build<br>with AI, hands-on." }, // assemble context, launch it
+        { id: "hm-voice", accent: "#ff6b3d" }, // write to the client in their voice
+        { id: "cv-ask", accent: "#3b82f6", caption: "Keep a technical<br>lead on call." }, // a question across their policies
+        { id: "sn-grid", accent: "#59f425" }, // and a round of the game
       ];
-      function layout(g, start) {
-        g.start = start;
-        let cursor = start;
-        for (const c of g.clips) { c.start = cursor; c.len = Math.round((c.use / FPS) * 1000); cursor += c.len; }
-        g.len = cursor - start;
-        return cursor;
-      }
-      const T = { open: 1200 };
-      T.paradox = layout(OPENING, T.open);               // 4533
-      T.clips = T.paradox + PARADOX_LEN;                  // 10133
-      let cursor = T.clips;
-      for (const g of GROUPS) cursor = layout(g, cursor);
-      T.stinger = cursor; // ≈ 36000
-      T.mosaic = T.stinger + 1800;
-      T.logo = T.mosaic + 2400;
-      T.url = T.logo + 1800;
-      T.cta = T.url + 1200;
-      T.fadeOut = T.cta + 3200;
-      T.end = T.fadeOut + 1000;
+      const T = { open: 1000 };
       window.TRAILER_T = T;
-      window.TRAILER_END = T.end;
 
-      const PARADOX = { accent: "#3edba6", focusOut: "50% 52%" };
-      // the closing mosaic is component frames too, not screenshots
-      const MOSAIC = [
-        "paradox-spine/0060", "timetrack-dial/0070", "constellation-rank/0085", "helm-deck/0030",
-        "nemo-launch/0030", "coverly-ask/0110", "timetrack-flap/0095", "snake-grid/0060",
-        "helm-voice/0100", "paradox-spine/0020", "helm-deck/0100", "constellation-rank/0010",
-        "timetrack-dial/0010", "nemo-launch/0110", "coverly-ask/0040", "snake-grid/0110",
-      ].map((f) => `/scripts/trailer/clips/${f}.webp`);
       // ---- cold open (short) ----
       anim($("#hairline"), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], {
-        at: 100,
-        dur: 1100,
+        at: 80,
+        dur: 900,
         easing: EASE_OUT,
       });
-      anim($("#hairline"), [{ opacity: 1 }, { opacity: 0 }], { at: T.open - 80, dur: 80 });
+      anim($("#hairline"), [{ opacity: 1 }, { opacity: 0 }], { at: T.open - 60, dur: 60 });
       anim(
         $("#presents .kicker"),
         [
           { opacity: 0, letterSpacing: ".9em", transform: "translateY(60px)" },
           { opacity: 1, letterSpacing: ".55em", transform: "translateY(60px)" },
         ],
-        { at: 250, dur: 1000, easing: EASE_OUT },
+        { at: 200, dur: 800, easing: EASE_OUT },
       );
-      anim($("#presents .kicker"), [{ opacity: 1 }, { opacity: 0 }], {
-        at: T.open - 80,
-        dur: 80,
-      });
+      anim($("#presents .kicker"), [{ opacity: 1 }, { opacity: 0 }], { at: T.open - 60, dur: 60 });
 
       // ---- helpers ----
-      function bigLine(parent, html, start, end, { accent = false } = {}) {
-        const d = el("div", "line" + (accent ? " accent" : ""), html);
-        parent.appendChild(d);
-        const slot = end - start,
-          inDur = 520,
-          outDur = 140;
-        anim(
-          d,
-          [
-            { opacity: 0, transform: "scale(1.18)", filter: "blur(16px)", offset: 0 },
-            { opacity: 1, transform: "scale(1.0)", filter: "blur(0px)", offset: inDur / slot },
-            {
-              opacity: 1,
-              transform: "scale(1.045)",
-              filter: "blur(0px)",
-              offset: 1 - outDur / slot,
-            },
-            { opacity: 0, transform: "scale(1.05)", filter: "blur(2px)", offset: 1 },
-          ],
-          { at: start, dur: slot },
-        );
-        return d;
-      }
       const footage = $("#footage"),
         blooms = $("#blooms"),
         captions = $("#captions");
-      function bloomOut(accent, focus, at) {
+      function bloomOut(accent, x, y, at) {
         const b = el("div", "bloom");
-        b.style.background = `radial-gradient(circle at ${focus}, #fff 0%, ${accent} 22%, ${accent}00 70%)`;
+        b.style.background = `radial-gradient(circle at ${x}px ${y}px, #fff 0%, ${accent} 20%, ${accent}00 62%)`;
         blooms.appendChild(b);
         anim(b, [{ opacity: 0 }, { opacity: 1 }], { at: at - 420, dur: 420, easing: "ease-in" });
-        anim(b, [{ opacity: 1 }, { opacity: 0 }], { at, dur: 420, easing: "ease-out" });
+        anim(b, [{ opacity: 1 }, { opacity: 0 }], { at, dur: 520, easing: "ease-out" });
       }
       function caption(html, at, end) {
         const c = el(
@@ -641,294 +506,331 @@
           c,
           [
             { opacity: 1, transform: "translateY(0)" },
-            { opacity: 0, transform: "translateY(-30px)" },
+            { opacity: 0, transform: "translateY(-24px)" },
           ],
-          { at: end - 380, dur: 320, easing: EASE_IN },
+          { at: end - 360, dur: 300, easing: EASE_IN },
+        );
+      }
+      function bigLine(parent, html, start, end, { accent = false } = {}) {
+        const d = el("div", "line" + (accent ? " accent" : ""), html);
+        parent.appendChild(d);
+        const slot = end - start,
+          inDur = 520,
+          outDur = 140;
+        anim(
+          d,
+          [
+            { opacity: 0, transform: "scale(1.18)", filter: "blur(16px)", offset: 0 },
+            { opacity: 1, transform: "scale(1.0)", filter: "blur(0px)", offset: inDur / slot },
+            {
+              opacity: 1,
+              transform: "scale(1.045)",
+              filter: "blur(0px)",
+              offset: 1 - outDur / slot,
+            },
+            { opacity: 0, transform: "scale(1.05)", filter: "blur(2px)", offset: 1 },
+          ],
+          { at: start, dur: slot },
         );
       }
 
-      // ---- Paradox: the real homepage demo on a virtual clock (see seekLive) ----
-      const pg = el("div", "group");
-      pg.innerHTML = `<div class="shot live"><div class="wrap" style="transform-origin:50% 52%"><iframe id="paradox" title="Paradox"></iframe></div></div>`;
-      footage.appendChild(pg);
-      anim(pg, [{ opacity: 0 }, { opacity: 1 }], { at: T.paradox, dur: 1 });
-      anim(pg, [{ opacity: 1 }, { opacity: 0 }], { at: T.paradox + PARADOX_LEN - 1, dur: 1 });
-      anim($(".shot", pg), [{ opacity: 0 }, { opacity: 1 }], { at: T.paradox, dur: 1 });
-      anim(
-        $(".wrap", pg),
-        [
-          { transform: "scale(1)", filter: "blur(0px)" },
-          { transform: "scale(1.9)", filter: "blur(12px)" },
-        ],
-        { at: T.paradox + PARADOX_LEN - 800, dur: 800, easing: EASE_IN },
-      );
-      anim($("#flash"), [{ opacity: 0.9 }, { opacity: 0 }], {
-        at: T.paradox,
-        dur: 260,
-        easing: "ease-out",
-      });
-      bloomOut(PARADOX.accent, PARADOX.focusOut, T.paradox + PARADOX_LEN);
-      // the thesis, over the galaxy once its intro text has gone
-      caption("From idea<br>to production.", T.paradox + 3100, T.paradox + PARADOX_LEN);
-      const LIVE_CUES = [
-        {
-          at: 2600,
-          run: (P) => {
-            const n = P.getNodeById("ninth");
-            if (n) P.flyTo(n.x, n.y - 40, 0.95, 1300, "out");
-          },
-        },
-        { at: 4000, run: (P) => P.flyTo(0, 0, 4.6, 1600, "in") },
-      ];
+      // ---- build the steps (needs clip.json for timing, so it's async) ----
+      const STEPS = [];
+      let iframe, liveStep;
+      async function build() {
+        // load metadata first: a step's length comes from its exit frame
+        for (const s of JOURNEY) {
+          if (s.live) continue;
+          s.meta = await fetch(`/scripts/trailer/clips/${s.id}/clip.json`).then((r) => r.json());
+          s.len = Math.round(((s.meta.exit + 1) / FPS) * 1000) + EXIT_MS;
+        }
+        let cursor = T.open;
+        for (const s of JOURNEY) {
+          s.start = cursor;
+          cursor += s.len;
+        }
+        T.stinger = cursor;
+        T.logo = T.stinger + 1800;
+        T.url = T.logo + 1800;
+        T.cta = T.url + 1200;
+        T.fadeOut = T.cta + 3200;
+        T.end = T.fadeOut + 1000;
+        window.TRAILER_END = T.end;
 
-      // ---- captured footage ----
-      const CLIP_ELS = [];
-      [OPENING, ...GROUPS].forEach((g, gi) => {
-        if (g.caption) caption(g.caption, g.start + 500, g.start + g.len);
-        g.clips.forEach((c, ci) => {
-          const d = el("div", "clip");
-          d.style.setProperty("--p", c.accent);
-          d.innerHTML = `<div class="grid"></div><div class="card"><canvas></canvas></div><div class="label">${c.label}</div>`;
+        JOURNEY.forEach((s, i) => {
+          const end = s.start + s.len,
+            first = i === 0;
+          const d = el("div", "step");
           footage.appendChild(d);
-          c.el = d;
-          c.canvas = $("canvas", d);
-          c.frames = [];
-          c.stage = c.stage || { left: "65%", w: 900, h: 800 };
-          $(".card", d).style.left = c.stage.left;
-          CLIP_ELS.push(c);
-          const end = c.start + c.len,
-            first = ci === 0 && c.arrive !== "cut",
-            last = ci === g.clips.length - 1;
-          anim(d, [{ opacity: 0 }, { opacity: 1 }], { at: c.start, dur: 1 });
+          s.el = d;
+          anim(d, [{ opacity: 0 }, { opacity: 1 }], { at: s.start, dur: 1 });
           anim(d, [{ opacity: 1 }, { opacity: 0 }], { at: end - 1, dur: 1 });
-          const card = $(".card", d),
-            dir = (gi + ci) % 2 ? 1 : -1;
-          // arrive (out of a bloom: from deep zoom; on a cut: from a small push) then drift in perspective
+          if (s.caption) caption(s.caption, s.start + (s.live ? 3100 : 700), end);
+
+          if (s.live) {
+            d.innerHTML = `<div class="cam" style="transform-origin:50% 52%"><div class="live"><iframe id="paradox" title="Paradox"></iframe></div></div>`;
+            iframe = $("#paradox");
+            liveStep = s;
+            anim(
+              $(".cam", d),
+              [
+                { transform: "scale(1)", filter: "blur(0px)" },
+                { transform: "scale(2.2)", filter: "blur(12px)" },
+              ],
+              { at: end - 800, dur: 800, easing: EASE_IN },
+            );
+            anim($("#flash"), [{ opacity: 0.9 }, { opacity: 0 }], {
+              at: s.start,
+              dur: 260,
+              easing: "ease-out",
+            });
+            bloomOut(s.accent, W / 2, H * 0.52, end);
+            return;
+          }
+
+          const m = s.meta,
+            dpr = m.dpr || 2;
+          d.innerHTML = `<canvas class="bd"></canvas><div class="cam"><canvas class="app"></canvas><div class="cursor">${CURSOR_SVG}<div class="ring"></div></div></div><div class="scrim"></div>`;
+          s.bd = $(".bd", d);
+          s.app = $(".app", d);
+          s.cam = $(".cam", d);
+          s.cur = $(".cursor", d);
+          s.ring = $(".ring", d);
+          s.frames = [];
+          s.drawn = -1;
+          // fit the largest frame to the stage; every frame shares that scale and stays centered
+          s.scale = Math.min(W / (m.width / dpr), H / (m.height / dpr));
+          s.bd.width = 320;
+          s.bd.height = 180;
+          const rect = (f) => {
+            const [w, h] = m.sizes[clamp(f, 0, m.sizes.length - 1)];
+            const dw = (w / dpr) * s.scale,
+              dh = (h / dpr) * s.scale;
+            return { x: (W - dw) / 2, y: (H - dh) / 2, w: dw, h: dh };
+          };
+          s.rect = rect;
+          const pt = (k) => {
+            const r = rect(k.frame);
+            return { x: r.x + k.x * s.scale, y: r.y + k.y * s.scale };
+          };
+          if (s.caption)
+            anim($(".scrim", d), [{ opacity: 0 }, { opacity: 1 }], { at: s.start + 500, dur: 600 });
+
+          // camera: arrive out of the last doorway, breathe, then zoom through this step's doorway
+          const cam = s.cam;
           if (first)
             anim(
-              card,
+              cam,
               [
-                { transform: "translate(-50%,-50%) scale(1.7)", filter: "blur(14px)" },
-                { transform: "translate(-50%,-50%) scale(1.0)", filter: "blur(0px)" },
+                { transform: "scale(1.06)", filter: "blur(0px)" },
+                { transform: "scale(1.0)", filter: "blur(0px)" },
               ],
-              { at: c.start, dur: 1000, easing: EASE_OUT },
+              { at: s.start, dur: 1200, easing: EASE_OUT },
             );
           else
             anim(
-              card,
+              cam,
               [
-                { transform: "translate(-50%,-50%) scale(.94)", filter: "blur(4px)" },
-                { transform: "translate(-50%,-50%) scale(1.0)", filter: "blur(0px)" },
+                { transform: "scale(1.6)", filter: "blur(12px)" },
+                { transform: "scale(1.0)", filter: "blur(0px)" },
               ],
-              { at: c.start, dur: 500, easing: EASE_OUT },
+              { at: s.start, dur: ARRIVE_MS, easing: EASE_OUT },
             );
-          const driftAt = c.start + (first ? 1000 : 500);
+          const driftAt = s.start + (first ? 1200 : ARRIVE_MS),
+            exitAt = end - EXIT_MS;
+          anim(cam, [{ transform: "scale(1.0)" }, { transform: "scale(1.05)" }], {
+            at: driftAt,
+            dur: Math.max(1, exitAt - driftAt),
+          });
+          const door = m.clicks.length ? pt(m.clicks[m.clicks.length - 1]) : { x: W / 2, y: H / 2 };
+          cam.style.transformOrigin = `${door.x}px ${door.y}px`;
           anim(
-            card,
+            cam,
             [
-              { transform: `translate(-50%,-50%) scale(1.0) rotateY(${dir * 4}deg) rotateX(2deg)` },
-              {
-                transform: `translate(-50%,-50%) scale(1.07) rotateY(${dir * -3}deg) rotateX(-1deg)`,
-              },
+              { transform: "scale(1.05)", filter: "blur(0px)" },
+              { transform: "scale(3.6)", filter: "blur(16px)" },
             ],
-            { at: driftAt, dur: end - driftAt - (last ? 420 : 0) },
+            { at: exitAt, dur: EXIT_MS, easing: EASE_IN },
           );
-          if (last) {
+          bloomOut(s.accent, door.x, door.y, end);
+
+          // the cursor: glide to each target ahead of its frame, press, ripple
+          let prev = null;
+          m.clicks.forEach((k, ki) => {
+            const t = s.start + (k.frame / FPS) * 1000,
+              p = pt(k);
+            const from = prev || { x: p.x + 240, y: p.y + 180 };
+            if (ki === 0) anim(s.cur, [{ opacity: 0 }, { opacity: 1 }], { at: t - 700, dur: 250 });
             anim(
-              card,
+              s.cur,
               [
-                { transform: `translate(-50%,-50%) scale(1.07)`, filter: "blur(0px)" },
-                { transform: `translate(-50%,-50%) scale(3.4)`, filter: "blur(14px)" },
+                { transform: `translate(${from.x}px, ${from.y}px)` },
+                { transform: `translate(${p.x}px, ${p.y}px)` },
               ],
-              { at: end - 420, dur: 420, easing: EASE_IN },
+              { at: t - 640, dur: 560, easing: EASE_OUT },
             );
-            bloomOut(c.accent, "50% 50%", end);
-          } else {
-            anim($("#flash"), [{ opacity: 0.3 }, { opacity: 0 }], {
-              at: end,
-              dur: 140,
-              easing: "ease-out",
-            });
-          }
-          anim(
-            $(".label", d),
-            [
-              { opacity: 0, transform: "translateY(-12px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { at: c.start + 300, dur: 500, easing: EASE_OUT },
-          );
-          anim($(".label", d), [{ opacity: 1 }, { opacity: 0 }], { at: end - 300, dur: 200 });
+            anim(
+              $("svg", s.cur),
+              [{ transform: "scale(1)" }, { transform: "scale(.8)" }, { transform: "scale(1)" }],
+              { at: t - 40, dur: 220, easing: "ease-in-out" },
+            );
+            anim(
+              s.ring,
+              [
+                { opacity: 0.9, transform: "scale(.2)" },
+                { opacity: 0, transform: "scale(1.5)" },
+              ],
+              { at: t, dur: 480, easing: "ease-out" },
+            );
+            prev = p;
+          });
+          anim(s.cur, [{ opacity: 1 }, { opacity: 0 }], { at: exitAt + 120, dur: 200 });
+          STEPS.push(s);
         });
-      });
-      function drawClips(ms) {
-        for (const c of CLIP_ELS) {
-          if (ms < c.start - 50 || ms > c.start + c.len + 50 || !c.frames.length) continue;
-          const i = clamp(Math.floor(((ms - c.start) / 1000) * FPS), 0, c.use - 1);
-          if (c.drawn === i) continue;
-          const img = c.frames[i];
-          if (!img) continue;
-          // the card follows the frame's own size (a fragment can swap in a smaller card)
-          if (c.canvas.width !== img.naturalWidth || c.canvas.height !== img.naturalHeight) {
-            c.canvas.width = img.naturalWidth;
-            c.canvas.height = img.naturalHeight;
-            c.card.style.width = `${Math.round((img.naturalWidth / 2) * c.scale)}px`;
-            c.card.style.height = `${Math.round((img.naturalHeight / 2) * c.scale)}px`;
+
+        // ---- stinger + logo ----
+        const st = $("#stingers");
+        st.style.opacity = 1;
+        bigLine(st, "Let’s build yours.", T.stinger, T.logo, { accent: true });
+        anim($("#flash"), [{ opacity: 0.5 }, { opacity: 0 }], {
+          at: T.stinger,
+          dur: 200,
+          easing: "ease-out",
+        });
+        anim($("#logo"), [{ opacity: 0 }, { opacity: 1 }], { at: T.logo, dur: 1 });
+        anim($("#flash"), [{ opacity: 1 }, { opacity: 0 }], {
+          at: T.logo,
+          dur: 420,
+          easing: "ease-out",
+        });
+        anim(
+          $("#glow"),
+          [
+            { opacity: 1, transform: "scale(.6)" },
+            { opacity: 0.55, transform: "scale(1)" },
+          ],
+          { at: T.logo, dur: 2400, easing: EASE_OUT },
+        );
+        anim($("#glow"), [{ opacity: 0.55 }, { opacity: 0.35 }], {
+          at: T.logo + 2400,
+          dur: 3000,
+          easing: "ease-in-out",
+        });
+        anim(
+          $("#mark"),
+          [
+            { transform: "scale(1.6)", filter: "drop-shadow(0 0 60px rgba(247,147,26,.9))" },
+            { transform: "scale(1)", filter: "drop-shadow(0 0 22px rgba(247,147,26,.35))" },
+          ],
+          { at: T.logo, dur: 1400, easing: EASE_OUT },
+        );
+        anim(
+          $("#mF"),
+          [
+            { opacity: 0, transform: "translate(-260px, 0)" },
+            { opacity: 1, transform: "translate(0,0)" },
+          ],
+          { at: T.logo, dur: 900, easing: EASE_OUT },
+        );
+        anim(
+          $("#mS1"),
+          [
+            { opacity: 0, transform: "translate(220px, -160px)" },
+            { opacity: 1, transform: "translate(0,0)" },
+          ],
+          { at: T.logo + 120, dur: 900, easing: EASE_OUT },
+        );
+        anim(
+          $("#mS2"),
+          [
+            { opacity: 0, transform: "translate(260px, 120px)" },
+            { opacity: 1, transform: "translate(0,0)" },
+          ],
+          { at: T.logo + 60, dur: 900, easing: EASE_OUT },
+        );
+        anim(
+          $("#words .w1"),
+          [
+            { opacity: 0, transform: "translateX(-40px)", filter: "blur(10px)" },
+            { opacity: 1, transform: "translateX(0)", filter: "blur(0)" },
+          ],
+          { at: T.logo + 500, dur: 900, easing: EASE_OUT },
+        );
+        anim(
+          $("#words .w2"),
+          [
+            { opacity: 0, letterSpacing: ".7em" },
+            { opacity: 1, letterSpacing: ".42em" },
+          ],
+          { at: T.logo + 800, dur: 1100, easing: EASE_OUT },
+        );
+        anim(
+          $("#url"),
+          [
+            { opacity: 0, transform: "translateY(16px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { at: T.url, dur: 800, easing: EASE_OUT },
+        );
+        anim(
+          $("#cta"),
+          [
+            { opacity: 0, transform: "translateX(-50%) translateY(18px) scale(.96)" },
+            { opacity: 1, transform: "translateX(-50%) translateY(0) scale(1)" },
+          ],
+          { at: T.cta, dur: 700, easing: EASE_OUT },
+        );
+        anim($("#byline"), [{ opacity: 0 }, { opacity: 1 }], { at: T.cta + 600, dur: 900 });
+        anim($("#logo .lockup"), [{ transform: "scale(1)" }, { transform: "scale(1.03)" }], {
+          at: T.logo + 1400,
+          dur: T.end - T.logo - 1400,
+        });
+        anim($("#fade"), [{ opacity: 0 }, { opacity: 1 }], {
+          at: T.fadeOut,
+          dur: T.end - T.fadeOut,
+          easing: "ease-in",
+        });
+
+        await Promise.all([buildLive(), ...STEPS.map(loadFrames)]);
+      }
+      async function loadFrames(s) {
+        const n = Math.min(s.meta.frames, s.meta.exit + 1 + Math.ceil((EXIT_MS / 1000) * FPS));
+        s.frames = await Promise.all(
+          Array.from(
+            { length: n },
+            (_, i) =>
+              new Promise((res, rej) => {
+                const im = new Image();
+                im.onload = () => res(im);
+                im.onerror = () => rej(new Error(`frame ${i + 1} of ${s.id}`));
+                im.src = `/scripts/trailer/clips/${s.id}/${String(i + 1).padStart(4, "0")}.webp`;
+              }),
+          ),
+        );
+        await Promise.all(s.frames.slice(0, 2).map((im) => im.decode().catch(() => {})));
+      }
+      function drawSteps(ms) {
+        for (const s of STEPS) {
+          if (ms < s.start - 50 || ms > s.start + s.len + 50 || !s.frames.length) continue;
+          const i = clamp(Math.floor(((ms - s.start) / 1000) * FPS), 0, s.frames.length - 1);
+          if (s.drawn === i) continue;
+          const img = s.frames[i],
+            r = s.rect(i);
+          if (s.app.width !== img.naturalWidth || s.app.height !== img.naturalHeight) {
+            s.app.width = img.naturalWidth;
+            s.app.height = img.naturalHeight;
           }
-          c.canvas.getContext("2d").drawImage(img, 0, 0);
-          c.drawn = i;
+          Object.assign(s.app.style, {
+            left: `${r.x}px`,
+            top: `${r.y}px`,
+            width: `${r.w}px`,
+            height: `${r.h}px`,
+          });
+          s.app.getContext("2d").drawImage(img, 0, 0);
+          s.bd.getContext("2d").drawImage(img, 0, 0, 320, 180);
+          s.drawn = i;
         }
       }
-      async function loadClips() {
-        await Promise.all(
-          CLIP_ELS.map(async (c) => {
-            const meta = await fetch(`/scripts/trailer/clips/${c.id}/clip.json`).then((r) => r.json());
-            c.use = Math.min(c.use, meta.frames);
-            c.card = $(".card", c.el);
-            // fit the card's largest frame into the right-hand stage; captured at 2×
-            c.scale = Math.min(c.stage.w / (meta.width / 2), c.stage.h / (meta.height / 2));
-            c.frames = await Promise.all(
-              Array.from(
-                { length: c.use },
-                (_, i) =>
-                  new Promise((res, rej) => {
-                    const im = new Image();
-                    im.onload = () => res(im);
-                    im.onerror = () => rej(new Error(`frame ${i + 1} of ${c.id}`));
-                    im.src = `/scripts/trailer/clips/${c.id}/${String(i + 1).padStart(4, "0")}.webp`;
-                  }),
-              ),
-            );
-            await Promise.all(c.frames.slice(0, 2).map((im) => im.decode().catch(() => {})));
-          }),
-        );
-      }
-
-      // ---- stinger, mosaic, logo ----
-      const st = $("#stingers");
-      st.style.opacity = 1;
-      bigLine(st, "Let’s build yours.", T.stinger, T.mosaic, { accent: true });
-      anim($("#flash"), [{ opacity: 0.5 }, { opacity: 0 }], {
-        at: T.stinger,
-        dur: 200,
-        easing: "ease-out",
-      });
-
-      const plane = $("#mosaic .plane");
-      MOSAIC.forEach((src) => {
-        const t = el("div", "tile");
-        t.style.backgroundImage = `url('${src}')`;
-        plane.appendChild(t);
-      });
-      anim($("#mosaic"), [{ opacity: 0 }, { opacity: 1 }], { at: T.mosaic, dur: 300 });
-      anim($("#mosaic"), [{ opacity: 1 }, { opacity: 0 }], { at: T.logo, dur: 1 });
-      anim(
-        plane,
-        [
-          { transform: "translateZ(300px) rotateX(58deg) rotateZ(-14deg) translateY(600px)" },
-          { transform: "translateZ(-2200px) rotateX(58deg) rotateZ(-14deg) translateY(-700px)" },
-        ],
-        { at: T.mosaic, dur: T.logo - T.mosaic, easing: "cubic-bezier(.5,0,.9,.4)" },
-      );
-      anim($("#mosaic .fade"), [{ opacity: 0 }, { opacity: 0.85 }], {
-        at: T.logo - 800,
-        dur: 800,
-        easing: "ease-in",
-      });
-
-      anim($("#logo"), [{ opacity: 0 }, { opacity: 1 }], { at: T.logo, dur: 1 });
-      anim($("#flash"), [{ opacity: 1 }, { opacity: 0 }], {
-        at: T.logo,
-        dur: 420,
-        easing: "ease-out",
-      });
-      anim(
-        $("#glow"),
-        [
-          { opacity: 1, transform: "scale(.6)" },
-          { opacity: 0.55, transform: "scale(1)" },
-        ],
-        { at: T.logo, dur: 2400, easing: EASE_OUT },
-      );
-      anim($("#glow"), [{ opacity: 0.55 }, { opacity: 0.35 }], {
-        at: T.logo + 2400,
-        dur: 3000,
-        easing: "ease-in-out",
-      });
-      anim(
-        $("#mark"),
-        [
-          { transform: "scale(1.6)", filter: "drop-shadow(0 0 60px rgba(247,147,26,.9))" },
-          { transform: "scale(1)", filter: "drop-shadow(0 0 22px rgba(247,147,26,.35))" },
-        ],
-        { at: T.logo, dur: 1400, easing: EASE_OUT },
-      );
-      anim(
-        $("#mF"),
-        [
-          { opacity: 0, transform: "translate(-260px, 0)" },
-          { opacity: 1, transform: "translate(0,0)" },
-        ],
-        { at: T.logo, dur: 900, easing: EASE_OUT },
-      );
-      anim(
-        $("#mS1"),
-        [
-          { opacity: 0, transform: "translate(220px, -160px)" },
-          { opacity: 1, transform: "translate(0,0)" },
-        ],
-        { at: T.logo + 120, dur: 900, easing: EASE_OUT },
-      );
-      anim(
-        $("#mS2"),
-        [
-          { opacity: 0, transform: "translate(260px, 120px)" },
-          { opacity: 1, transform: "translate(0,0)" },
-        ],
-        { at: T.logo + 60, dur: 900, easing: EASE_OUT },
-      );
-      anim(
-        $("#words .w1"),
-        [
-          { opacity: 0, transform: "translateX(-40px)", filter: "blur(10px)" },
-          { opacity: 1, transform: "translateX(0)", filter: "blur(0)" },
-        ],
-        { at: T.logo + 500, dur: 900, easing: EASE_OUT },
-      );
-      anim(
-        $("#words .w2"),
-        [
-          { opacity: 0, letterSpacing: ".7em" },
-          { opacity: 1, letterSpacing: ".42em" },
-        ],
-        { at: T.logo + 800, dur: 1100, easing: EASE_OUT },
-      );
-      anim(
-        $("#url"),
-        [
-          { opacity: 0, transform: "translateY(16px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { at: T.url, dur: 800, easing: EASE_OUT },
-      );
-      anim(
-        $("#cta"),
-        [
-          { opacity: 0, transform: "translateX(-50%) translateY(18px) scale(.96)" },
-          { opacity: 1, transform: "translateX(-50%) translateY(0) scale(1)" },
-        ],
-        { at: T.cta, dur: 700, easing: EASE_OUT },
-      );
-      anim($("#byline"), [{ opacity: 0 }, { opacity: 1 }], { at: T.cta + 600, dur: 900 });
-      anim($("#logo .lockup"), [{ transform: "scale(1)" }, { transform: "scale(1.03)" }], {
-        at: T.logo + 1400,
-        dur: T.end - T.logo - 1400,
-      });
-      anim($("#fade"), [{ opacity: 0 }, { opacity: 1 }], {
-        at: T.fadeOut,
-        dur: T.end - T.fadeOut,
-        easing: "ease-in",
-      });
 
       // ---- film grain (seeded per frame so renders are reproducible) ----
       const grain = $("#grain"),
@@ -953,6 +855,16 @@
       // shim injected before any of its scripts — performance.now / Date.now /
       // rAF / timers all run off window.__setVT(ms) — and (2) its engine patched
       // to expose flyTo so the trailer can drive the camera.
+      const LIVE_CUES = [
+        {
+          at: 2600,
+          run: (P) => {
+            const n = P.getNodeById("ninth");
+            if (n) P.flyTo(n.x, n.y - 40, 0.95, 1300, "out");
+          },
+        },
+        { at: 4000, run: (P) => P.flyTo(0, 0, 4.6, 1600, "in") },
+      ];
       const LIVE_SHIM = `<script>(function(){
   var vt = 0, rafQ = [], timers = [], id = 1, tracked = new Map();
   performance.now = function(){ return vt; };
@@ -977,7 +889,6 @@
 @font-face{font-family:"Cormorant Garamond";src:url("/app/fonts/CormorantGaramond-Italic-Variable.woff2") format("woff2");font-weight:400 700;font-style:italic}
 @font-face{font-family:"Space Grotesk";src:url("/app/fonts/SchibstedGrotesk-Variable.woff2") format("woff2");font-weight:300 800}
 </style>`;
-      const iframe = $("#paradox");
       let liveVT = -1,
         cueIdx = 0;
       async function buildLive() {
@@ -1011,9 +922,9 @@
         cueIdx = 0;
       }
       function seekLive(target) {
-        const w = iframe.contentWindow;
+        const w = iframe && iframe.contentWindow;
         if (!w || !w.__setVT) return;
-        target = clamp(target, 0, PARADOX_LEN + 200);
+        target = clamp(target, 0, liveStep.len + 200);
         if (target < liveVT) return; // the demo can't rewind; the renderer never asks it to
         if (liveVT < 0) {
           liveVT = 0;
@@ -1036,27 +947,15 @@
       // ---- scrub API for the renderer ----
       window.seek = (ms) => {
         for (const a of anims) a.currentTime = ms;
-        seekLive(ms - T.paradox);
-        drawClips(ms);
+        seekLive(ms - liveStep.start);
+        drawSteps(ms);
         drawGrain(Math.round(ms));
       };
 
-      // ---- readiness: fonts + mosaic images + the live demo + every captured frame ----
       window.__ready = Promise.all([
         document.fonts.load('800 100px "Manrope"'),
         document.fonts.load('500 30px "Inter"'),
-        document.fonts.load('500 24px "Spline Sans Mono"'),
-        ...MOSAIC.map(
-          (u) =>
-            new Promise((res, rej) => {
-              const im = new Image();
-              im.onload = () => im.decode().then(res, res);
-              im.onerror = rej;
-              im.src = u;
-            }),
-        ),
-        buildLive(),
-        loadClips(),
+        build(),
       ]).then(() => {
         window.seek(0);
         return true;

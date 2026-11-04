@@ -1,6 +1,6 @@
 # Full Stack Technologies — trailer
 
-A 47-second, movie-trailer-style brand video built from the site's own assets:
+A 48-second, movie-trailer-style brand video built from the site's own assets:
 the brand kit (orange `#F7931A` on near-black, Inter + Manrope, the stacked-S
 mark), the seven product showcases under `public/showcase/`, the Paradox demo build under
 `public/demos/paradox/`, and the copy in `lib/content.ts`. Everything renders from code, so re-cutting it is an edit, not a
@@ -36,24 +36,21 @@ skip the play button.
 
 ## Editing the cut
 
-- Timings live in the `T` map near the top of the script in `trailer.html`; the beat
-  times in `score.mjs` mirror them, so change both.
-- The cut opens on `OPENING` (Timetrack's key sign-in typing itself out to ACCEPTED),
-  blooms into the live Paradox galaxy and dives into a timeline, then runs `GROUPS`: each group is one caption (what we do for you) over one or
-  two captured clips, named only by a small mono label. `use` trims a clip to its first
-  N frames; the timeline (`T`) is derived from the clip lengths, and `score.mjs` mirrors
-  the same frame counts.
+- The video is one first-person run through the apps: `JOURNEY` in `trailer.html` lists
+  the steps in order. Each step is a captured clip drawn full-frame (its own blurred
+  frame fills the rest of the stage) with the cursor that drives it; the last pointer
+  target in a clip is the doorway the camera zooms through into the next app. The one
+  `live` step is the Paradox homepage demo on a virtual clock (camera cues in `LIVE_CUES`).
 - Clips come from `capture.mjs`: it installs the same virtual-clock shim into the running
-  site before any page script, scrolls a product page to the fragment, mounts it, drives
-  the interaction (clicks, typing) at fixed frame indices, and screenshots the card at 2×.
-  Playwright's own main-world waits would hang under the frozen rAF, so the script polls
-  from Node and clicks with `force`. Add a clip by adding an entry to `CLIPS` there.
-- Paradox is not a screenshot: its real homepage demo runs in an iframe on a virtual
-  clock. `buildLive()` injects a shim ahead of the demo's scripts so `performance.now`,
-  `Date.now`, `requestAnimationFrame` and timers advance only when `seek()` steps the
-  frame, patches the timeline engine to expose `flyTo`, and swaps the demo's Google Fonts
-  for the self-hosted ones. `LIVE_CUES` drives the camera (fly to The Ninth Signal, then
-  dive into the core). The demo cannot rewind, so the renderer always seeks forward.
+  site before any page script, scrolls a product page to the fragment, mounts it, runs the
+  `CLIPS` actions at fixed frame indices (`click`, `focus` + `keys` for real typing, `look`
+  to mark a doorway without clicking) and screenshots the card at 3×, tracking its size per
+  frame. Every pointer target lands in `clip.json` with its frame, which is what positions
+  the cursor and the zoom. A step's length is its `exit` frame (the last target by default)
+  plus the zoom. Playwright's own main-world waits would hang under the frozen rAF, so the
+  script polls from Node and dispatches clicks in the page.
+- Captions (`caption` on a step) are the four service lines plus the thesis over the galaxy.
+- `score.mjs` reads the same `clip.json` files, so its hits land on the real cuts and clicks.
 - Base CSS is each element's hidden state and animations use `fill: "forwards"`, so an
   element appears only once its animation starts. Keep "in" and "out" as separate
   animations with that fill, or a later "out" will hold the element visible from frame 0.

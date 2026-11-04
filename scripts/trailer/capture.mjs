@@ -6,8 +6,11 @@
 // The site runs on a virtual clock: an init script installed before any page
 // script makes performance.now / Date.now / rAF / timers / CSS animations
 // advance only when __setVT(ms) is called, so every clip is a deterministic
-// 30 fps sequence, screenshotted at 2× for crispness. Interactions (clicks,
-// typing) fire at fixed frame indices. Env: SITE (http://localhost:3100).
+// 30 fps sequence, screenshotted at 3× so it can fill a 1080p frame.
+// Interactions (clicks, keystrokes) fire at fixed frame indices and every
+// pointer target is recorded in clip.json, so the trailer can draw the cursor
+// that "does" them and zoom through the element that leads into the next app.
+// Env: SITE (http://localhost:3100).
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -18,102 +21,173 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const HERE = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const SITE = process.env.SITE ?? "http://localhost:3100";
 const FPS = 30;
+const DPR = 3;
 
-// Interactions run in the page's main world via element.click() / focus():
-// Playwright's locator waits poll with the page's rAF, which the shim freezes.
-const find = (root, text, nth) => {
-  const els = [...root.querySelectorAll("button, [role=button]")].filter((b) => b.textContent.replace(/\s+/g, " ").trim().includes(text));
-  if (!els[nth]) throw new Error(`no button matching "${text}" (#${nth})`);
-  return els[nth];
-};
-const click = (text, nth = 0) => async (page, secId) =>
-  page.evaluate(([id, text, nth, src]) => { const find = new Function("return " + src)(); find(document.querySelector(`#${id}`), text, nth).click(); }, [secId, text, nth, find.toString()]);
-const type = (sel, text) => async (page, secId) => {
-  await page.evaluate(([id, sel]) => document.querySelector(`#${id} ${sel}`).focus(), [secId, sel]);
-  await page.keyboard.type(text, { delay: 0 });
-};
-
-export const CLIPS = [
-  {
-    id: "paradox-spine",
-    ws: "paradox",
-    sec: "interactive-data",
-    frames: 120,
-    warm: 1200,
-    actions: { 14: click("tour the canon") },
+// ---- actions ----------------------------------------------------------------
+// Each runs in the page's main world via element.click() / focus(): Playwright's
+// locator waits poll with the page's rAF, which the shim freezes. Each returns
+// the pointer target (viewport CSS px) so the trailer can animate a cursor to it.
+const FIND = `(root, text, nth) => {
+  const els = [...root.querySelectorAll("button, [role=button], a, [role=listitem], li")].filter((b) => b.textContent.replace(/\\s+/g, " ").trim().includes(text));
+  if (!els[nth]) throw new Error('no element matching "' + text + '" (#' + nth + ")");
+  const r = els[nth].getBoundingClientRect();
+  return { el: els[nth], x: r.x + r.width / 2, y: r.y + r.height / 2 };
+}`;
+/** Click the nth element whose text includes `text`. */
+const click = (text, nth = 0) => ({
+  kind: "click",
+  run: (page, secId) =>
+    page.evaluate(
+      ([id, text, nth, src]) => {
+        const f = new Function("return " + src)();
+        const { el, x, y } = f(document.querySelector(`#${id}`), text, nth);
+        el.click();
+        return { x, y };
+      },
+      [secId, text, nth, FIND],
+    ),
+});
+/** Only locate an element (the cursor goes there and the trailer zooms through it). */
+const look = (text, nth = 0) => ({
+  kind: "look",
+  run: (page, secId) =>
+    page.evaluate(
+      ([id, text, nth]) => {
+        // any element: the smallest one whose text includes `text`; never fatal
+        const root = document.querySelector(`#${id} .sc-live`);
+        const els = [...root.querySelectorAll("*")]
+          .filter((e) => e.children.length < 6 && e.textContent.replace(/\s+/g, " ").trim().includes(text))
+          .map((e) => ({ e, r: e.getBoundingClientRect() }))
+          .filter(({ r }) => r.width > 0 && r.height > 0)
+          .sort((a, b) => a.r.width * a.r.height - b.r.width * b.r.height);
+        const hit = els[nth];
+        if (!hit) { console.warn("look: nothing matches", text); return null; }
+        return { x: hit.r.x + hit.r.width / 2, y: hit.r.y + hit.r.height / 2 };
+      },
+      [secId, text, nth],
+    ),
+});
+/** Click into a text field (css selector inside the section) so keystrokes land there. */
+const focus = (sel) => ({
+  kind: "click",
+  run: (page, secId) =>
+    page.evaluate(
+      ([id, sel]) => {
+        const el = document.querySelector(`#${id} ${sel}`);
+        el.focus();
+        el.click?.();
+        const r = el.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      },
+      [secId, sel],
+    ),
+});
+/** One keystroke (no pointer). */
+const key = (ch) => ({
+  kind: "key",
+  run: async (page) => {
+    await page.keyboard.type(ch, { delay: 0 });
+    return null;
   },
+});
+/** Spread a word's keystrokes over frames: one every `every` frames from `from`. */
+const keys = (word, from, every) =>
+  Object.fromEntries([...word].map((ch, i) => [from + i * every, key(ch)]));
+
+// ---- the journey ------------------------------------------------------------
+// frames: how many to capture. actions: frame → action (or [actions]).
+// exit: which frame the trailer starts zooming out on (defaults to the last click/look).
+export const CLIPS = [
+  // 1. you type the key; ACCEPTED; the session opens
   {
-    id: "timetrack-flap",
+    id: "tt-signin",
     ws: "timetrack",
     sec: "sign-in",
-    frames: 110,
+    frames: 150,
     warm: 800,
-    actions: { 10: click("Type it for me") },
+    actions: { 12: focus("input"), ...keys("northwind", 20, 5), 140: look("Command Center") },
   },
+  // 3. inside the timeline: take the tour, then step into a chapter
   {
-    id: "timetrack-dial",
+    id: "px-spine",
+    ws: "paradox",
+    sec: "interactive-data",
+    frames: 110,
+    warm: 1200,
+    actions: { 12: click("tour the canon"), 100: look("universe overview") },
+  },
+  // 4. Timetrack's command center: switch to the week, click into a client
+  {
+    id: "tt-dial",
     ws: "timetrack",
     sec: "dashboard",
     frames: 80,
     warm: 1500,
-    actions: { 18: click("Week") },
+    actions: { 14: click("Week"), 50: click("Northwind Co") },
   },
+  // 5. that client's work in Constellation: re-rank, open the top issue
   {
-    id: "constellation-rank",
+    id: "cn-rank",
     ws: "constellation",
     sec: "queue",
     frames: 95,
     warm: 1200,
-    actions: { 14: click("High", 1), 52: click("High", 2) },
+    actions: { 12: click("High", 1), 40: click("High", 2), 82: look("Ship SDK quickstart page") },
   },
+  // 6. the issue lands in Helm: one decision at a time
   {
-    id: "helm-deck",
+    id: "hm-deck",
     ws: "helm",
     sec: "deck",
-    frames: 110,
+    frames: 100,
     warm: 1200,
-    actions: { 16: click("Send"), 62: click("Let Claude fix it") },
+    actions: { 14: click("Send"), 56: click("Let Claude fix it") },
   },
+  // 7. Claude needs context: assemble an identity in Nemo and launch it
   {
-    id: "nemo-launch",
+    id: "nm-launch",
     ws: "nemo",
     sec: "launch",
-    frames: 120,
+    frames: 115,
     warm: 1200,
     actions: {
       10: click("Business Strategy"),
-      40: click("Launch into"),
+      38: click("Launch into"),
+      104: look("Update 1"),
     },
   },
+  // 8. write to the client in their voice
   {
-    id: "snake-grid",
-    ws: "snakenfriends",
-    sec: "grid",
-    frames: 125,
-    warm: 800,
-    actions: {
-      8: click("PLAY"),
-      32: click("▲"),
-      58: click("▶"),
-      84: click("▼"),
-      108: click("◀"),
-    },
-  },
-  {
-    id: "coverly-ask",
-    ws: "coverly",
-    sec: "ask",
-    frames: 125,
-    warm: 800,
-    actions: { 10: click("kitchen sink") },
-  },
-  {
-    id: "helm-voice",
+    id: "hm-voice",
     ws: "helm",
     sec: "voice",
-    frames: 110,
+    frames: 105,
     warm: 1200,
-    actions: { 12: type("input", "@jordan"), 70: click("Direct") },
+    actions: {
+      10: focus("input"),
+      ...keys("@jordan", 16, 4),
+      62: click("Direct"),
+      96: look("Formal"),
+    },
+  },
+  // 9. a question across their policies
+  {
+    id: "cv-ask",
+    ws: "coverly",
+    sec: "ask",
+    frames: 120,
+    warm: 800,
+    exit: 108,
+    actions: { 10: click("kitchen sink") },
+  },
+  // 10. and a round of the game to close
+  {
+    id: "sn-grid",
+    ws: "snakenfriends",
+    sec: "grid",
+    frames: 120,
+    warm: 800,
+    actions: { 8: click("PLAY"), 30: click("▲"), 56: click("▶"), 80: click("▼"), 104: click("◀") },
   },
 ];
 
@@ -122,7 +196,7 @@ const SHIM = `(function(){
   performance.now = function(){ return vt; };
   Date.now = function(){ return 1761000000000 + vt; };
   window.requestAnimationFrame = function(cb){ rafQ.push(cb); return ++id; };
-  window.cancelAnimationFrame = function(h){ };
+  window.cancelAnimationFrame = function(){};
   window.setTimeout = function(fn, ms){ var i = ++id; timers.push({ id: i, due: vt + (ms || 0), fn: fn, args: [].slice.call(arguments, 2) }); return i; };
   window.setInterval = function(fn, ms){ var i = ++id; timers.push({ id: i, due: vt + (ms || 1), fn: fn, every: ms || 1 }); return i; };
   window.clearTimeout = window.clearInterval = function(i){ timers = timers.filter(function(t){ return t.id !== i; }); };
@@ -142,7 +216,7 @@ const clips = only.length ? CLIPS.filter((c) => only.includes(c.id)) : CLIPS;
 const browser = await chromium.launch();
 const ctx = await browser.newContext({
   viewport: { width: 1920, height: 1080 },
-  deviceScaleFactor: 2,
+  deviceScaleFactor: DPR,
   colorScheme: "dark",
   reducedMotion: "no-preference",
 });
@@ -156,51 +230,70 @@ for (const c of clips) {
   mkdirSync(dir, { recursive: true });
   console.log(`▶ ${c.id}`);
   await page.goto(`${SITE}/${c.ws}/overview?brand=fst`, { waitUntil: "load" });
-  const sec = page.locator(`#${c.sec}`).first();
-  await sec.scrollIntoViewIfNeeded();
+  await page.locator(`#${c.sec}`).first().scrollIntoViewIfNeeded();
   // the live fragment mounts when it nears the viewport; wait for the real thing
   // (not the poster). Polled from Node: the page's rAF is frozen by the shim, so
   // Playwright's own main-world waits (waitForFunction, locator.waitFor) would hang.
-  const mounted = (id) => page.evaluate((id) => {
-    const l = document.querySelector(`#${id} .sc-live`);
-    const first = l && l.firstElementChild && l.firstElementChild.firstElementChild;
-    return !!(first && first.tagName !== "IMG" && l.querySelector("button, canvas, input"));
-  }, id);
-  for (let tries = 0; !(await mounted(c.sec)); tries++) {
+  const mounted = () =>
+    page.evaluate((id) => {
+      const l = document.querySelector(`#${id} .sc-live`);
+      const first = l && l.firstElementChild && l.firstElementChild.firstElementChild;
+      return !!(first && first.tagName !== "IMG" && l.querySelector("button, canvas, input"));
+    }, c.sec);
+  for (let tries = 0; !(await mounted()); tries++) {
     if (tries > 100) throw new Error(`${c.id}: live fragment never mounted`);
     await page.waitForTimeout(200);
   }
-  await page.evaluate((id) => {
-    const el = document.querySelector(`#${id} .sc-live`);
-    el.scrollIntoView({ block: "center" });
-  }, c.sec);
+  await page.evaluate(
+    (id) => document.querySelector(`#${id} .sc-live`).scrollIntoView({ block: "center" }),
+    c.sec,
+  );
   await page.mouse.move(5, 5);
   // the card is the fragment's root: first element child of the LiveFragment wrapper
   const card = page.locator(`#${c.sec} .sc-live > div > *`).first();
-  let step = 0;
   const setVT = (ms) => page.evaluate((t) => window.__setVT(t), ms);
   for (let ms = 0; ms < c.warm; ms += 1000 / FPS) await setVT(ms);
-  const t0 = c.warm;
   await page.waitForTimeout(300);
   const measure = async () => {
     const box = await card.boundingBox();
-    return { x: Math.floor(box.x), y: Math.floor(box.y), width: Math.ceil(box.width), height: Math.ceil(box.height) };
+    return {
+      x: Math.floor(box.x),
+      y: Math.floor(box.y),
+      width: Math.ceil(box.width),
+      height: Math.ceil(box.height),
+    };
   };
   let clip = await measure();
   console.log(`  card ${clip.width}×${clip.height}`);
-  const sizes = []; // per frame, in device pixels: the card may change size mid-clip
+  const sizes = [],
+    clicks = []; // per frame device-pixel size; pointer targets in card CSS px
   for (let i = 0; i < c.frames; i++) {
-    if (c.actions[i]) {
+    const acts = [].concat(c.actions[i] ?? []);
+    for (const a of acts) {
+      let pt;
       try {
-        await c.actions[i](page, c.sec);
+        pt = await a.run(page, c.sec);
       } catch (e) {
-        const dump = await page.evaluate((id) => [...document.querySelectorAll(`#${id} button`)].map((b) => b.textContent.trim().slice(0, 30)), c.sec);
+        const dump = await page.evaluate(
+          (id) =>
+            [...document.querySelectorAll(`#${id} button`)].map((b) =>
+              b.textContent.trim().slice(0, 30),
+            ),
+          c.sec,
+        );
         console.log(`  action at frame ${i} failed; buttons in #${c.sec}:`, dump);
         throw e;
       }
+      if (pt)
+        clicks.push({
+          frame: i,
+          kind: a.kind,
+          x: Math.round(pt.x - clip.x),
+          y: Math.round(pt.y - clip.y),
+        });
       await page.mouse.move(5, 5);
     }
-    await setVT(t0 + (i * 1000) / FPS);
+    await setVT(c.warm + (i * 1000) / FPS);
     await page.evaluate(
       () =>
         new Promise((r) => {
@@ -210,7 +303,7 @@ for (const c of clips) {
         }),
     );
     clip = await measure();
-    sizes.push([clip.width * 2, clip.height * 2]);
+    sizes.push([clip.width * DPR, clip.height * DPR]);
     const png = await page.screenshot({
       clip,
       scale: "device",
@@ -219,7 +312,6 @@ for (const c of clips) {
       caret: "hide",
     });
     writeFileSync(join(dir, `${String(i + 1).padStart(4, "0")}.png`), png);
-    step++;
   }
   execFileSync("ffmpeg", [
     "-v",
@@ -238,17 +330,21 @@ for (const c of clips) {
     join(dir, "%04d.webp"),
   ]);
   for (let i = 1; i <= c.frames; i++) rmSync(join(dir, `${String(i).padStart(4, "0")}.png`));
+  const pointer = clicks.filter((k) => k.kind !== "key");
   writeFileSync(
     join(dir, "clip.json"),
     JSON.stringify({
       id: c.id,
       frames: c.frames,
       fps: FPS,
+      dpr: DPR,
       width: Math.max(...sizes.map((z) => z[0])),
       height: Math.max(...sizes.map((z) => z[1])),
       sizes,
+      clicks: pointer,
+      exit: c.exit ?? (pointer.length ? pointer[pointer.length - 1].frame : c.frames - 12),
     }),
   );
-  console.log(`  ${step} frames`);
+  console.log(`  ${c.frames} frames, ${pointer.length} pointer targets`);
 }
 await browser.close();

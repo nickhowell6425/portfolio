@@ -6,22 +6,32 @@
 import { writeFileSync } from "node:fs";
 
 const SR = 48000;
-const END = 47.5; // seconds — a hair over T.end in trailer.html (ffmpeg -shortest trims)
+const END = 50; // seconds — over T.end in trailer.html (ffmpeg -shortest trims)
 const N = Math.ceil(END * SR);
 const L = new Float64Array(N),
   R = new Float64Array(N);
 
-// beats (seconds) — mirror T in trailer.html (it derives these from the clip list)
-const FPS = 30;
-const OPEN = 1.2, FLAP = 100; // Timetrack's key sign-in types itself out to ACCEPTED
-const PARADOX = OPEN + FLAP / FPS, PARADOX_LEN = 5.6;
-// groups of clips: [frames used]; a caption lands on each group's first clip
-const GROUPS = [[100], [70, 85], [95, 110], [110, 90], [115]];
-const CUTS = [], GROUP_STARTS = [];
-let cursor = PARADOX + PARADOX_LEN;
-for (const g of GROUPS) { GROUP_STARTS.push(cursor); for (const f of g) { CUTS.push(cursor); cursor += f / FPS; } }
-const STINGER = cursor;                 // ≈ 36.0
-const MOSAIC = STINGER + 1.8, LOGO = MOSAIC + 2.4;
+// beats (seconds) — the same journey math as trailer.html, read from the clips
+import { readFileSync } from "node:fs";
+const FPS = 30, EXIT = 0.48;
+const OPEN = 1.0;
+const JOURNEY = ["tt-signin", "live", "px-spine", "tt-dial", "cn-rank", "hm-deck", "nm-launch", "hm-voice", "cv-ask", "sn-grid"];
+const CAPTIONED = new Set(["live", "tt-dial", "hm-deck", "nm-launch", "cv-ask"]);
+const STEPS = [];
+let cursor = OPEN;
+for (const id of JOURNEY) {
+  let len = 5.6, clicks = [];
+  if (id !== "live") {
+    const m = JSON.parse(readFileSync(new URL(`./clips/${id}/clip.json`, import.meta.url), "utf8"));
+    len = Math.round(((m.exit + 1) / FPS) * 1000) / 1000 + EXIT;
+    clicks = m.clicks.map((k) => k.frame / FPS);
+  }
+  STEPS.push({ id, start: cursor, len, clicks, caption: CAPTIONED.has(id) });
+  cursor += len;
+}
+const PARADOX = STEPS[1].start;
+const STINGER = cursor;
+const LOGO = STINGER + 1.8;
 const URL_AT = LOGO + 1.8, CTA_AT = URL_AT + 1.2;
 const FADE = [CTA_AT + 3.2, CTA_AT + 4.2];
 const END_S = FADE[1];
@@ -45,8 +55,8 @@ function droneEnv(t) {
   if (t < 0) return 0;
   let a = 0.08 * smooth(t / 1.2);
   if (t > PARADOX) a = 0.1 + 0.05 * smooth((t - PARADOX) / 3);
-  if (t > GROUP_STARTS[0]) a = 0.15 + 0.04 * smooth((t - GROUP_STARTS[0]) / 6);
-  if (t > STINGER) a = 0.19 + 0.12 * smooth((t - STINGER) / (LOGO - STINGER));
+  if (t > STEPS[2].start) a = 0.15 + 0.05 * smooth((t - STEPS[2].start) / 8);
+  if (t > STINGER) a = 0.2 + 0.1 * smooth((t - STINGER) / (LOGO - STINGER));
   if (t > LOGO) a = 0; // the final hit takes over
   return a;
 }
@@ -174,27 +184,26 @@ function pad(from, to) {
 }
 
 tick(0.15, { amp: 0.25, thump: 0.3 });
-// the key sign-in: a soft cut in, the split-flap's flips, then ACCEPTED
-tick(OPEN, { amp: 0.35, thump: 0.3 });
-for (let t = OPEN + 0.4; t < OPEN + 2.6; t += 0.11) pulse(t, 0.07);
-hit(OPEN + 3.0, { amp: 0.7, tau: 0.9, pitch: 120, drop: 60, noise: 0.2 });
-whoosh(PARADOX, 0.9, 0.35);
-// into the galaxy, drift, then warp through the core
-hit(PARADOX, { amp: 0.9, tau: 1.6, pitch: 80, drop: 42, noise: 0.3 });
-hit(PARADOX + 3.1, { amp: 0.7, tau: 0.9 }); // "From idea to production."
-tick(PARADOX + 2.6, { amp: 0.3, thump: 0.3 }); // fly to The Ninth Signal
-whoosh(PARADOX + PARADOX_LEN, 1.6, 0.45);
-// footage: a hit + caption on each group, a tick on each inner cut, a whoosh out of each group
-GROUPS.forEach((g, gi) => {
-  const at = GROUP_STARTS[gi];
-  hit(at, { amp: 0.85, tau: 0.8, pitch: 95, drop: 42, noise: 0.45 });
-  if (gi > 0) hit(at + 0.5, { amp: 0.55, tau: 0.7, pitch: 70, drop: 45, noise: 0.15 }); // the caption lands
-  let t = at;
-  g.forEach((f, ci) => { if (ci > 0) tick(t, { amp: 0.5, thump: 0.35 }); pulse(t + f / FPS / 2, 0.12); t += f / FPS; });
-  whoosh(t, 0.55, 0.3);
+STEPS.forEach((st, i) => {
+  if (st.id === "live") {
+    hit(st.start, { amp: 0.9, tau: 1.6, pitch: 80, drop: 42, noise: 0.3 }); // into the galaxy
+    tick(st.start + 2.6, { amp: 0.3, thump: 0.3 }); // fly to The Ninth Signal
+    hit(st.start + 3.1, { amp: 0.6, tau: 0.9 }); // "From idea to production."
+    whoosh(st.start + st.len, 1.6, 0.45); // warp through the core
+    return;
+  }
+  if (i === 0) tick(st.start, { amp: 0.35, thump: 0.3 });
+  else hit(st.start, { amp: 0.8, tau: 0.7, pitch: 95, drop: 42, noise: 0.4 }); // we land in the next app
+  if (st.caption) hit(st.start + 0.7, { amp: 0.45, tau: 0.6, pitch: 70, drop: 45, noise: 0.1 });
+  if (st.id === "tt-signin") {
+    for (let t = st.start + 0.7; t < st.start + 2.4; t += 0.165) pulse(t, 0.09); // keystrokes
+    hit(st.start + 3.3, { amp: 0.7, tau: 0.9, pitch: 120, drop: 60, noise: 0.2 }); // ACCEPTED
+  }
+  st.clicks.forEach((c) => tick(st.start + c, { amp: 0.3, thump: 0.18 })); // each click
+  whoosh(st.start + st.len, 0.6, 0.32); // through the doorway
 });
 hit(STINGER, { amp: 1.0, tau: 1.2, braam: 0.5 }); // "Let's build yours."
-riser(MOSAIC, LOGO);
+riser(STINGER + 0.3, LOGO);
 hit(LOGO, { amp: 1.15, tau: 2.4, pitch: 110, drop: 36, noise: 0.5, braam: 0.9 });
 tick(URL_AT, { amp: 0.25, thump: 0.2 });
 tick(CTA_AT, { amp: 0.25, thump: 0.25 });
