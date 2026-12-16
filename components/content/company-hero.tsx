@@ -44,11 +44,11 @@ export function CompanyHero() {
             color: "var(--accent)",
           }}
         >
-          AI-assisted development for founders
+          Modern development for small teams
         </div>
         <div role="img" aria-label={FST.LEGAL} className="company-wordmark" />
         <h1 style={{ margin: "12px 0 0", fontSize: 26, lineHeight: 1.15, letterSpacing: "-.02em" }}>
-          Turn your app idea or AI prototype into software people can use.
+          Build your own apps and automations, instead of renting another SaaS product.
         </h1>
         <p
           style={{
@@ -60,9 +60,9 @@ export function CompanyHero() {
             textWrap: "pretty",
           }}
         >
-          Work directly with {PH.NAME} to scope, build, and launch your product. We use AI openly to
-          reduce repetitive work, with experienced engineering behind the decisions, testing, and
-          release. Build with us, or learn how to take it further yourself.
+          For founders, small businesses, and startups. With AI-assisted development, a focused
+          custom build fits in the time a team often spends on demos and trials. You get the
+          workflow you described, and you own it.
         </p>
         <div style={{ display: "flex", gap: 7, flexWrap: "wrap", marginTop: 15 }}>
           <span
@@ -84,9 +84,9 @@ export function CompanyHero() {
           </span>
         </div>
         <div className="hero-actions">
-          <MessageCta label="Discuss your app" />
-          <Link href="/services/codebase-rescue" className="hero-secondary">
-            Already have a prototype? →
+          <MessageCta label="Book an intro call" />
+          <Link href="/solutions" className="hero-secondary">
+            See what we build →
           </Link>
         </div>
       </div>

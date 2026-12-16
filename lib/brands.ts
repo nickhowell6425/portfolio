@@ -59,9 +59,9 @@ export const BRANDS: Record<BrandId, Brand> = {
     name: "Full Stack Technologies, LLC",
     short: "Full Stack Technologies",
     url: FST_URL,
-    title: "AI-Assisted App Development | Full Stack Technologies",
+    title: "Own your software instead of renting SaaS | Full Stack Technologies",
     description:
-      "Take an app idea or AI prototype into production with Nicholas Howell. Clear scope, reviewed code, deployment, handoff, and practical AI development coaching.",
+      "Custom apps and automations for founders, small businesses, and startups. Full Stack Technologies builds the workflow you would otherwise rent, and you own the result.",
     siteName: "Full Stack Technologies",
     ogImage: "/og/fst.png",
     email: "admin@fullstacktechnologiesllc.com",

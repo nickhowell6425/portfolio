@@ -78,15 +78,15 @@ The analytics URL filter also removes query parameters and fragments from automa
 
 ## Blog and service content
 
-`lib/content.ts` contains the Services and Blog workspaces as well as the existing pages.
+`lib/content.ts` contains the Services, Solutions, and Blog workspaces as well as the existing pages.
 A blog article is a `PageItem` with a full `title`, a concise `seoTitle`, a `desc`, prose
 `sections`, and `article: { published, modified }` using ISO dates. Add its ID to the Blog
 workspace's group, link it from the index and a relevant page, and use the actual publication
 date. Keep `modified` unchanged until the content receives a substantive update.
 
 Sections support descriptive `links` and the existing message CTA. Routing, sidebar search,
-static generation, metadata, and the sitemap follow the content model. `/blog` is the index;
-`/blog/index` redirects there. Blog and service pages live on FST. Former personal resource URLs permanently
+static generation, metadata, and the sitemap follow the content model. `/blog` and `/solutions` are indexes;
+`/blog/index` and `/solutions/index` redirect there. Blog, solution, and service pages live on FST. Former personal resource URLs permanently
 redirect to their FST canonical destinations; unknown resource URLs remain 404s. See [the content plan](docs/marketing-content-plan.md) for topic priorities,
 editorial evidence requirements, and deployment checks.
 
@@ -103,7 +103,7 @@ publishing a claim about included usage or markups.
 ## Brand boundaries
 
 The personal brand contains Nicholas's profile, process, FAQ, interests, and product
-work. FST contains the studio's services, engagements, blog, AI playbook, and prompt
+work. FST contains the studio's services, solution topics, engagements, blog, AI playbook, and prompt
 library. Product pages reuse the same interfaces while `PROJECT_FRAMING` supplies
 personal contribution/decision copy and studio problem/capability copy; metadata follows
 that framing too. Adding a new product requires entries for both brands.
@@ -113,6 +113,6 @@ from personal routing, rail, sidebar, search, and sitemap. Valid former personal
 return a 308 directly to the FST canonical URL, including index aliases. The brand
 switcher falls back to the other site's home when that site does not own the current page.
 
-The far-left rail is reserved for Home and product projects, including Helm. Services,
+The far-left rail is reserved for Home and product projects, including Helm. Solutions, Services,
 Blog, AI Playbook, and Prompts are linked from the FST home page and its Resources sidebar
 group. Resource pages highlight Home in the rail and retain their own section navigation.

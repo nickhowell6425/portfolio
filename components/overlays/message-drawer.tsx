@@ -258,7 +258,7 @@ export function MessageDrawer() {
             text={
               brand.id === "personal"
                 ? "Tell me what you’re working on and where you’re stuck. A few sentences are enough. Leave your email so I can reply personally."
-                : "Tell me who your app is for, what works today, and what is stopping your next step. Leave your email so I can respond. Replies come by email."
+                : "Book an intro call by sending a short note: who you are, the workflow you want to own, and the tools you use today. Replies come by email, and we use the note to set a time."
             }
             avStyle={ME_AVATAR}
             avText=""
@@ -369,7 +369,11 @@ export function MessageDrawer() {
                 ref={inputRef}
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
-                placeholder="What are you building?"
+                placeholder={
+                  brand.id === "personal"
+                    ? "What are you building?"
+                    : "The workflow you want to own, and the tools you use today"
+                }
                 aria-label="Your message"
                 name="message"
                 maxLength={5000}

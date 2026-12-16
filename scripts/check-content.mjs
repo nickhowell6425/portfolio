@@ -42,7 +42,7 @@ const personalHost = new URL(base).host;
 const fstHost = "fst.localhost:3000";
 const fstSitemap = paths(await read("/sitemap.xml", fstHost));
 const studioPaths = fstSitemap.filter((path) =>
-  ["/blog", "/services", "/ai", "/prompts"].some(
+  ["/blog", "/services", "/solutions", "/ai", "/prompts"].some(
     (prefix) => path === prefix || path.startsWith(`${prefix}/`),
   ),
 );
@@ -60,8 +60,16 @@ assert(
 );
 for (const path of [
   "/services/ai-development-coaching",
+  "/solutions",
+  "/solutions/internal-tools",
+  "/solutions/automations",
+  "/solutions/prototype-to-production",
+  "/solutions/integrations",
   "/blog/ai-prototype-to-production",
   "/blog/build-vs-buy-software",
+  "/blog/when-to-replace-a-saas-tool",
+  "/blog/automate-one-workflow",
+  "/blog/own-the-integration",
   "/blog/timetrack-session-reporting",
 ]) {
   assert(studioPaths.includes(path), `${path}: new founder resources must be discoverable`);
@@ -119,8 +127,21 @@ for (const host of [personalHost, fstHost]) {
     );
   }
   if (host === fstHost) {
-    for (const path of ["/blog", "/ai", "/prompts", "/services/product-development"])
+    for (const path of ["/blog", "/ai", "/prompts", "/services/product-development", "/solutions"])
       assert(home.includes(`href="${path}"`), `FST home must expose ${path}`);
+    assert(home.includes("Book an intro call"), "FST home needs the intro-call CTA");
+    assert(
+      home.includes("instead of renting another SaaS product"),
+      "FST home leads with owning software instead of renting it",
+    );
+    const answers = await read("/home/straight-answers", fstHost);
+    assert(answers.includes("Book an intro call"), "Straight answers needs the intro-call CTA");
+    const topic = await read("/solutions/internal-tools", fstHost);
+    assert(topic.includes("Book an intro call"), "Solution pages end with the intro-call CTA");
+    const post = await read("/blog/automate-one-workflow", fstHost);
+    assert(post.includes("Book an intro call"), "Blog posts end with the intro-call CTA");
+  } else {
+    assert(!home.includes("Book an intro call"), "The personal home keeps its own call to action");
   }
   const homeTwitterTitle = home.match(/name="twitter:title" content="([^"]+)"/)?.[1];
   const routes = new Set(sitemap);
@@ -198,7 +219,12 @@ for (const host of [personalHost, fstHost]) {
     ["/timetrack", "/timetrack/overview"],
   ];
   if (host === fstHost)
-    aliases.push(["/blog/index", "/blog"], ["/ai/index", "/ai"], ["/prompts/index", "/prompts"]);
+    aliases.push(
+      ["/blog/index", "/blog"],
+      ["/solutions/index", "/solutions"],
+      ["/ai/index", "/ai"],
+      ["/prompts/index", "/prompts"],
+    );
   for (const [alias, target] of aliases) {
     const response = await request(alias, host);
     assert.equal(response.status, 308, `${alias}: canonical aliases must redirect permanently`);
@@ -232,6 +258,7 @@ for (const host of [personalHost, fstHost]) {
       "/blog/does-not-exist",
       "/services/does-not-exist",
       "/prompts/does-not-exist",
+      "/solutions/does-not-exist",
     ]) {
       assert.equal(
         (await request(path, host)).status,

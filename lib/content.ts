@@ -2377,7 +2377,7 @@ export const FST = {
   LEGAL: "Full Stack Technologies, LLC",
   INITIALS: "FS",
   ACCENT: "#f7931e",
-  STATUS_LINE: "App ideas to production · AI-assisted · engineer-led",
+  STATUS_LINE: "Custom apps you own · AI-assisted · engineer-led",
 } as const;
 
 const FST_HOME: Workspace = {
@@ -2389,7 +2389,10 @@ const FST_HOME: Workspace = {
   accent: FST.ACCENT,
   groups: [
     { title: "Company", items: ["about", "services", "engagements", "straight-answers"] },
-    { title: "Resources", items: ["go-services", "go-blog", "go-ai", "go-prompts"] },
+    {
+      title: "Resources",
+      items: ["go-solutions", "go-services", "go-blog", "go-ai", "go-prompts"],
+    },
     {
       title: "Work",
       items: [
@@ -2407,45 +2410,53 @@ const FST_HOME: Workspace = {
     about: {
       label: "About",
       type: "page",
-      desc: "Take your app idea or AI prototype into production with clear scope, hands-on engineering, and practical AI guidance.",
+      desc: "Custom apps and automations for founders, small businesses, and startups that want to own the workflow instead of renting another SaaS product.",
       sections: [
         {
           paras: [
-            `${FST.LEGAL} helps founders take app ideas and AI prototypes into production. Work directly with ${PH.NAME}, a hands-on engineer with ${PH.YEARS}+ years of experience, based in Saint Petersburg, Florida.`,
-            "Bring what you have: a sketch, a working demo, or an app that's stuck before launch. We can review it, build the first useful release, or help you learn to develop it with AI. Start with one user journey and a clear definition of what needs to work.",
+            `${FST.LEGAL} builds software for founders, small businesses, and startups that are bending their work to fit a subscription. Work directly with ${PH.NAME}, a hands-on engineer with ${PH.YEARS}+ years of experience, based in Saint Petersburg, Florida.`,
+            "A first build is usually one internal tool, one automation, or one integration. You keep the repository, the hosting accounts, and the ability to change the workflow without waiting on a vendor roadmap. Specialist services — sign-in, email delivery, payments — stay bought when they already do that job. The custom work is the workflow around them.",
           ],
           links: [
-            { label: "Review my app or prototype", href: "/services/codebase-rescue" },
-            { label: "Build a first production release", href: "/services/product-development" },
-            { label: "Help me build with AI", href: "/services/ai-development-coaching" },
-          ],
-        },
-        {
-          heading: "The work speaks first",
-          paras: [
-            "The left rail is real work — seven products designed and built end to end: Paradox, a storytelling platform built around interactive data; Timetrack, time tracking for the age of AI; Constellation, prioritization and planning across every client; Helm, one decision at a time across every client and AI agent; Nemo, your AI identities, portable to any model; Snake n Friends, a mobile snake game played head to head; and Coverly, every insurance policy in one place with answers on demand. The components inside are live: click through any of them.",
-          ],
-          links: [
+            { label: "Custom internal tools instead of SaaS", href: "/solutions/internal-tools" },
+            { label: "Workflow and AI automations", href: "/solutions/automations" },
             {
-              label: "Inside Timetrack: records, reports, and decisions you can check",
-              href: "/blog/timetrack-session-reporting",
+              label: "From an AI prototype to software you run",
+              href: "/solutions/prototype-to-production",
+            },
+            {
+              label: "Integrations between tools you already pay for",
+              href: "/solutions/integrations",
             },
           ],
         },
         {
-          heading: "AI is part of the process. So is engineering judgment.",
+          heading: "Why a custom build is practical now",
           paras: [
-            "We use AI openly to reduce repetitive work and test ideas sooner. Nicholas directs the work and reviews the result, including data access, failure handling, testing, and deployment. A quick demo is a starting point; a release needs evidence that the important behavior works.",
-            "We agree on scope, accounts, tool costs, and handoff before work starts. You'll know which tools we use, what access they need, and what we'll check before a change reaches your users.",
+            "AI-assisted development shortens the path to a first working version. For a narrow workflow, that version can be in your hands before a team finishes vendor demos, trials, and procurement. You then own the code and the changes.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
+          ],
+          links: [
+            {
+              label: "A 12- and 24-month cost example",
+              href: "/blog/build-vs-buy-software",
+            },
+          ],
+        },
+        {
+          heading: "AI writes faster. Someone still has to own the result.",
+          paras: [
+            "Nicholas uses AI to draft and revise, and reviews what it produces: who can reach the data, what a failed request does, and how a change gets deployed. A generated screen is a starting point. A release is the behavior you can rely on, plus the notes for whoever runs it next.",
+            "Before work starts we agree on scope, which accounts you control, what the tools may see, and what handoff includes.",
           ],
           links: [{ label: "How we handle AI tools, usage, and costs", href: "/ai/resources" }],
         },
         {
-          heading: "What are you trying to launch?",
+          heading: "Book an intro call",
           cta: "message",
-          ctaLabel: "Discuss your app →",
+          ctaLabel: "Book an intro call",
           paras: [
-            "Tell us who it's for, what works today, and what's stopping the launch. Include any deadline or budget boundary. You don't need a finished specification to start the conversation.",
+            "Send who it's for, the workflow you want to own, and what you use today. A few sentences are enough. We reply by email and use the note to set a time.",
           ],
         },
       ],
@@ -2455,8 +2466,14 @@ const FST_HOME: Workspace = {
       type: "page",
       title: "Help for your next app release",
       seoTitle: "App development, prototype review, and AI coaching",
-      desc: "Choose a prototype review, first production release, hands-on AI coaching, or continuing technical leadership for your app.",
+      desc: "Choose a custom build, a review of what you have, hands-on AI coaching, or continuing technical leadership. Each one ends with software you can own.",
       sections: [
+        {
+          paras: [
+            "Most engagements start from a workflow a team is renting or doing by hand. These are the ways to begin. The topic pages describe the work itself.",
+          ],
+          links: [{ label: "Browse the topics", href: "/solutions" }],
+        },
         {
           heading: "Build a first production release",
           paras: [
@@ -2504,7 +2521,7 @@ const FST_HOME: Workspace = {
         {
           heading: "1 · Conversation",
           paras: [
-            "Talk through your intended users, what you've built, and what's blocking progress. A conversation establishes fit; an app with unknown risks may need a bounded review before a reliable build estimate is possible.",
+            "The intro call is this conversation. Tell us the workflow, the tools you pay for today, and what's blocking you. A call establishes fit; an app with unknown risks may need a bounded review before a reliable build estimate is possible.",
           ],
         },
         {
@@ -2538,9 +2555,16 @@ const FST_HOME: Workspace = {
       label: "Straight answers",
       type: "page",
       title: "Working with Full Stack Technologies: common questions",
-      seoTitle: "Software development pricing, ownership, and fit",
-      desc: "Answers for founders about AI prototypes, delivery costs, code ownership, learning to build, and support after launch.",
+      seoTitle: "Owning your software: pricing, fit, and the intro call",
+      desc: "Answers for founders and small teams about building instead of renting SaaS, what it costs, who owns the code, and how to book an intro call.",
       sections: [
+        {
+          paras: [
+            "Short answers for founders, small businesses, and startups deciding whether to build a workflow instead of renting another tool.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
         {
           heading: "“What does it cost?”",
           paras: [
@@ -2557,7 +2581,7 @@ const FST_HOME: Workspace = {
         {
           heading: "“Who's a good fit?”",
           paras: [
-            "Founders with an app idea or prototype, a clear user problem, and a need for hands-on help getting to a useful release. You can be technical or nontechnical. Bring your constraints and a willingness to choose a focused first scope.",
+            "Founders, small businesses, and startups with a workflow they are renting or doing by hand, and a reason to own it. You can be technical or nontechnical. Bring the current tools and a willingness to start with one task.",
           ],
         },
         {
@@ -2596,6 +2620,23 @@ const FST_HOME: Workspace = {
             "Agree on maintenance, support availability, hosting and API costs, and who handles incidents before starting. A handoff should cover deployment, access, backups where needed, and recovery. Ongoing support is a defined engagement, not an unstated promise of unlimited availability.",
           ],
         },
+        {
+          heading: "“Should we build this or keep the subscription?”",
+          paras: [
+            "Write down the job the subscription does. Keep it when a product already does that job at a price you accept and you can leave with your data. Build when the workflow is specific to how you operate, the per-seat price is the wrong shape, or you are waiting on a feature the vendor will not prioritize.",
+            "A custom build is still software someone has to host, change, and recover. That work belongs in the scope. On the intro call we put your seat price and the time you spend working around the tool on a 12-month and a 24-month view of the same workflow.",
+          ],
+          links: [
+            {
+              label: "Custom internal tools instead of SaaS",
+              href: "/solutions/internal-tools",
+            },
+            {
+              label: "A 12- and 24-month cost example",
+              href: "/blog/build-vs-buy-software",
+            },
+          ],
+        },
       ],
     },
     "go-ai": {
@@ -2609,6 +2650,12 @@ const FST_HOME: Workspace = {
       label: "Prompt library",
       desc: "Prompts and when to use them",
       ws: "prompts",
+    },
+    "go-solutions": {
+      type: "ws",
+      label: "Solutions",
+      desc: "Apps and automations you own",
+      ws: "solutions",
     },
     "go-services": {
       type: "ws",
@@ -2665,6 +2712,12 @@ const SERVICES: Workspace = {
             "For founders who have a specific problem to solve and need hands-on help putting an app in front of real users. Your starting point can be an idea, designs, an AI-built prototype, or a product with an unfinished workflow.",
             "Work directly with Nicholas Howell through Full Stack Technologies. First, choose the user outcome the release must deliver. If an existing prototype has substantial unknowns, review it before committing to the build scope.",
           ],
+          links: [
+            {
+              label: "When the job is an internal tool you would otherwise rent",
+              href: "/solutions/internal-tools",
+            },
+          ],
         },
         {
           heading: "What the work can include",
@@ -2707,7 +2760,7 @@ const SERVICES: Workspace = {
             "Send a short brief: who the users are, what they need to do, what exists today, and the deadline or budget constraints. That is enough to begin a useful scoping conversation.",
           ],
           cta: "message",
-          ctaLabel: "Discuss your app →",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -2774,7 +2827,7 @@ const SERVICES: Workspace = {
             "Share the symptoms, the affected workflow, the stack, and the next change you need to make. Keep credentials and sensitive customer data out of the initial message.",
           ],
           cta: "message",
-          ctaLabel: "Discuss an app review →",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -2826,7 +2879,7 @@ const SERVICES: Workspace = {
             "Describe the product, the team, and the technical decision or delivery problem you need help with. Include the next milestone so we can discuss the responsibility the role needs to carry.",
           ],
           cta: "message",
-          ctaLabel: "Discuss your project →",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -2885,7 +2938,271 @@ const SERVICES: Workspace = {
             "Share your app idea or current project, your experience with coding and AI tools, and the task you'd like help with. We can agree on a useful goal, prerequisites, scope, and price before starting. Leave credentials and private customer data out of the message.",
           ],
           cta: "message",
-          ctaLabel: "Discuss building together →",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+  },
+};
+
+const SOLUTIONS: Workspace = {
+  id: "solutions",
+  initials: "MD",
+  name: "Solutions",
+  desc: "Custom apps and automations you own",
+  status: "modern development",
+  accent: "#f7931e",
+  canonicalBrand: "fst",
+  groups: [
+    {
+      title: "Topics",
+      items: ["index", "internal-tools", "automations", "prototype-to-production", "integrations"],
+    },
+  ],
+  items: {
+    index: {
+      type: "page",
+      label: "All topics",
+      title: "Modern development for founders and small businesses",
+      seoTitle: "Custom apps and automations you own",
+      desc: "Full Stack Technologies builds the internal tools, automations, and integrations a small team would otherwise rent. You own the result.",
+      sections: [
+        {
+          heading: "Build the workflow. Keep it.",
+          paras: [
+            "The work is for founders, small businesses, and startups. A typical starting point is a subscription that almost fits, a spreadsheet that has become the system of record, or a chain of copy-and-paste between two products you already pay for.",
+            "AI-assisted development changes the schedule for a narrow build. A first version of one workflow can be ready in the time a team would otherwise spend booking demos, running trials, and waiting on procurement. You get the steps you described, in your repository, on accounts you control.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
+          ],
+        },
+        {
+          heading: "Four places to start",
+          paras: [
+            "Pick the page that matches the decision in front of you. Each one ends with the same intro call.",
+          ],
+          links: [
+            {
+              label: "Custom internal tools instead of SaaS",
+              href: "/solutions/internal-tools",
+            },
+            { label: "Workflow and AI automations", href: "/solutions/automations" },
+            {
+              label: "From an AI prototype to software you run",
+              href: "/solutions/prototype-to-production",
+            },
+            {
+              label: "Integrations between tools you already pay for",
+              href: "/solutions/integrations",
+            },
+          ],
+        },
+        {
+          heading: "What a first build includes",
+          paras: [
+            "One audience and one repeated task. The data it stores, who may see it, and the external services it calls. A deployed revision, the checks we ran, and notes for whoever changes it next.",
+            "Sign-in, email delivery, and card payments usually stay with a specialist provider. Building those from scratch is rarely the point. The custom work is the workflow those providers do not know about.",
+          ],
+          links: [
+            { label: "How an engagement runs", href: "/home/engagements" },
+            { label: "Read the guides", href: "/blog" },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    "internal-tools": {
+      type: "page",
+      label: "Internal tools",
+      title: "Custom internal tools instead of another SaaS subscription",
+      seoTitle: "Custom internal tools vs SaaS",
+      desc: "When a small team should build the internal tool it keeps paying to rent, what it still buys, and who maintains the result.",
+      sections: [
+        {
+          heading: "Start from the job, not the feature grid",
+          paras: [
+            "Write one sentence: who uses it, what they finish, and how often. “We need a CRM” is a product category. “A project lead can see this week’s open jobs and mark one complete” is a tool you can build or buy against.",
+            "Renting fits when a product already does that job, the price matches how you use it, and you can export the records if you leave. Building fits when the team is maintaining a workaround inside the product, paying per seat for a module it does not use, or waiting on a feature the vendor has no reason to prioritize.",
+          ],
+        },
+        {
+          heading: "What you take on when you own it",
+          paras: [
+            "A custom tool needs hosting, a way to recover the data, and a person who can change it. Those belong in the scope before anyone writes the interface. Full Stack Technologies can stay on for that maintenance, or hand you the repository and the accounts with notes a later engineer can follow.",
+            "You still buy the pieces that are not your workflow. A hosted database, an email API, and a payment provider are ordinary. The internal tool is the screens, rules, and records around them.",
+          ],
+          links: [
+            { label: "Build the first release", href: "/services/product-development" },
+            { label: "Scope one user journey", href: "/blog/scope-first-software-release" },
+          ],
+        },
+        {
+          heading: "A cost comparison needs your numbers",
+          paras: [
+            "Seat price, setup, the hours someone spends working around the product, hosting, and the time to change the tool later. Put the same workflow on both sides and look at 12 months and 24 months. A cheaper year one can be the more expensive year two, and the reverse is just as common.",
+            "The article below works one example: a ten-person team choosing a simple reporting tool. Move the maintenance line and the cheaper option can change. Bring your prices to the intro call and we will run that comparison on your workflow.",
+          ],
+          links: [
+            {
+              label: "See the cost example",
+              href: "/blog/build-vs-buy-software",
+            },
+            {
+              label: "When to stop renting a tool",
+              href: "/blog/when-to-replace-a-saas-tool",
+            },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    automations: {
+      type: "page",
+      label: "Automations",
+      title: "Workflow and AI automations you can explain",
+      seoTitle: "Workflow and AI automations for small teams",
+      desc: "Replace a repeated copy-and-paste path with an automation you own. Keep a person on the step that needs a decision.",
+      sections: [
+        {
+          heading: "Name the path someone repeats",
+          paras: [
+            "A useful automation is a handoff that already happens the same way: a form submission becomes a record, a paid invoice creates a folder, a new customer is added to the list the team actually works from. If the steps change every time, write them down before you automate them.",
+            "List the trigger, each step, the fields that move, and the exception that makes a person stop and look. The exception is part of the design. An automation that hides it will create quiet bad data.",
+          ],
+        },
+        {
+          heading: "Where an AI step belongs",
+          paras: [
+            "Use a model for a step you can check: classify an inbound request, pull fields from a document, draft a reply someone sends. Put that step behind a record of the input and the output. A person should be able to see what the model did and correct it.",
+            "Do not start by automating the judgment call. Get the boring path working with fixed rules. Add the model where a rule cannot cover the variation, and keep the confirmation on the steps that spend money, message a customer, or change a record you cannot easily undo.",
+          ],
+          links: [
+            { label: "Automate one workflow first", href: "/blog/automate-one-workflow" },
+            { label: "How we review generated changes", href: "/blog/review-ai-generated-code" },
+          ],
+        },
+        {
+          heading: "What “you own it” means here",
+          paras: [
+            "You own the description of the workflow, the accounts the automation runs under, and a log of what it did. If it calls a vendor API, you hold the key and you know which plan it is on. If we stop working together, another person can read the steps and the failure path.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    "prototype-to-production": {
+      type: "page",
+      label: "Prototype to production",
+      title: "From an AI prototype to software you can run",
+      seoTitle: "AI prototype to production",
+      desc: "A working demo shows the idea. Production is a defined user, real permissions, a deployment someone else can repeat, and a record of what was checked.",
+      sections: [
+        {
+          heading: "Bring the demo. We will say what it actually does.",
+          paras: [
+            "An AI-built prototype is a fair way to learn whether an idea makes sense. It is a weak way to learn whether a second user can see the first user’s data, whether a retried request creates a second record, or whether anyone besides the author can deploy it.",
+            "The first pass is a review of one journey: what works, what is mocked, and what still depends on you clicking around in a dashboard. The result is a list of launch blockers and a smaller scope, which may keep most of the prototype.",
+          ],
+          links: [
+            { label: "Review an app or prototype", href: "/services/codebase-rescue" },
+            {
+              label: "The longer checklist",
+              href: "/blog/ai-prototype-to-production",
+            },
+          ],
+        },
+        {
+          heading: "What we add before anyone relies on it",
+          paras: [
+            "Access checks with two test accounts. A write that fails in a defined way when a dependency is down. Setup steps that reproduce the revision outside the machine it was generated on. A named person for deploys and for the hour after a deploy goes wrong.",
+            "You own the repository and the hosting accounts. Third-party model APIs, if the product calls one at runtime, stay on a key you can rotate. The prototype’s generated code is a draft we keep where it meets those checks and replace where it does not.",
+          ],
+        },
+        {
+          heading: "A rewrite is a decision, not the default",
+          paras: [
+            "If the prototype’s structure can support the journey, we repair it. If one module cannot, we replace that module and keep the rest. A full rewrite has to account for the behavior people already depend on, including the rules nobody wrote down.",
+          ],
+          links: [
+            { label: "Repair or rewrite", href: "/blog/repair-or-rewrite" },
+            { label: "Build the first production release", href: "/services/product-development" },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    integrations: {
+      type: "page",
+      label: "Integrations",
+      title: "Integrations between the tools you already pay for",
+      seoTitle: "Custom integrations for small teams",
+      desc: "Connect the systems you want to keep so the workflow between them belongs to you: one trigger, one record, and a written failure path.",
+      sections: [
+        {
+          heading: "Connect them before you replace them",
+          paras: [
+            "Accounting, the inbox, a CRM, and the spreadsheet the team actually trusts often do their own jobs well. The pain is the gap: someone retypes a row, or a status changes in one place and not the other. An integration is the build. A new all-in-one suite is a different, larger decision.",
+            "Write the trigger, the fields that move, the record they update, and who is told when it fails. If you cannot name those four, the integration is not scoped yet.",
+          ],
+          links: [
+            {
+              label: "Own the connection between two tools",
+              href: "/blog/own-the-integration",
+            },
+          ],
+        },
+        {
+          heading: "Own the key and the failure",
+          paras: [
+            "The API key lives in an account your company controls. Document which vendor plan the integration requires, because a required endpoint is often missing on the cheap tier. When the vendor changes the API, the integration needs a person who can update it. That person can be us or someone you name at handoff.",
+            "A failed call should be visible. Retrying it must not create a second invoice, a second customer, or a second message. Decide what “done” means when the two systems disagree, and write that down before the happy path is finished.",
+          ],
+        },
+        {
+          heading: "What we leave in place",
+          paras: [
+            "We do not rebuild your accounting system to move one field into a project tool. We keep the system of record where it is and add the smallest connection that removes the retyping. If the gap is really a missing product, the internal-tools page is the better fit.",
+          ],
+          links: [
+            { label: "Custom internal tools vs SaaS", href: "/solutions/internal-tools" },
+            { label: "Decide build, buy, or integrate", href: "/blog/build-vs-buy-software" },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -2896,7 +3213,7 @@ const BLOG: Workspace = {
   id: "blog",
   initials: "B",
   name: "Blog",
-  desc: "Practical product engineering guides",
+  desc: "Notes on building, automating, and owning your software",
   status: "writing by Nicholas Howell",
   accent: "#5b8def",
   canonicalBrand: "fst",
@@ -2905,6 +3222,9 @@ const BLOG: Workspace = {
       title: "Guides",
       items: [
         "index",
+        "when-to-replace-a-saas-tool",
+        "automate-one-workflow",
+        "own-the-integration",
         "timetrack-session-reporting",
         "ai-prototype-to-production",
         "scope-first-software-release",
@@ -2918,14 +3238,51 @@ const BLOG: Workspace = {
     index: {
       type: "page",
       label: "All articles",
-      title: "Practical guides for taking your app forward",
-      seoTitle: "App development and AI guides for founders",
-      desc: "Guides and a Timetrack engineering walkthrough from Nicholas Howell: taking AI prototypes into production, reviewing code, and deciding whether to build or buy.",
+      title: "Notes on building the workflow instead of renting it",
+      seoTitle: "Guides on owning your software instead of renting SaaS",
+      desc: "Short articles for founders and small teams: when to replace a subscription, how to automate one workflow, and how to connect two tools you already pay for.",
       sections: [
         {
-          heading: "For founders and small engineering teams",
+          heading: "For founders, small businesses, and startups",
           paras: [
-            "Use these guides to decide what to build first, what your prototype needs before launch, and where AI helps with the work. The examples make the checks and tradeoffs concrete so you can discuss them with an engineer or use them on your own project.",
+            "These notes are for a team deciding whether to build a workflow, automate a step it already repeats, or keep paying for a tool.",
+          ],
+          links: [{ label: "The topic pages", href: "/solutions" }],
+        },
+        {
+          heading: "When to stop renting a tool",
+          paras: [
+            "Write the job the subscription does, check that you can leave with the data, and name who will maintain a replacement before you turn it off.",
+          ],
+          links: [
+            {
+              label: "Read: when to replace a SaaS tool",
+              href: "/blog/when-to-replace-a-saas-tool",
+            },
+          ],
+        },
+        {
+          heading: "Automate one workflow",
+          paras: [
+            "Pick a handoff that already happens the same way. Write the steps and the exception. Automate the path that does not change, and leave a person on the step that needs a decision.",
+          ],
+          links: [
+            {
+              label: "Read: automate one workflow first",
+              href: "/blog/automate-one-workflow",
+            },
+          ],
+        },
+        {
+          heading: "Own the connection between two tools",
+          paras: [
+            "A small integration is often the right build: one trigger, the fields that move, and a written plan for a failed request that must not create a second record.",
+          ],
+          links: [
+            {
+              label: "Read: own the integration",
+              href: "/blog/own-the-integration",
+            },
           ],
         },
         {
@@ -2955,7 +3312,7 @@ const BLOG: Workspace = {
         {
           heading: "Decide what to build and what to buy",
           paras: [
-            "Compare the same workflow over 12 and 24 months, including subscriptions, build effort, hosting, maintenance, and migration. Follow a clearly illustrative cost example.",
+            "Compare the same workflow over 12 and 24 months, including subscriptions, build effort, hosting, maintenance, and migration.",
           ],
           links: [
             { label: "Read: build, buy, or integrate?", href: "/blog/build-vs-buy-software" },
@@ -3021,7 +3378,173 @@ const BLOG: Workspace = {
             },
           ],
           cta: "message",
-          ctaLabel: "Discuss your project →",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    "when-to-replace-a-saas-tool": {
+      type: "page",
+      label: "Replace a subscription",
+      title: "When to stop renting a tool and build the workflow",
+      seoTitle: "When to replace a SaaS tool with software you own",
+      desc: "Write the job the subscription does, check that you can leave with the data, and name who will maintain a custom tool before you cancel it.",
+      article: { published: "2026-12-16", modified: "2026-12-16" },
+      sections: [
+        {
+          heading: "Write the job in one sentence",
+          paras: [
+            "Open the product you are paying for and ignore the feature list. Write who uses it this week and what they finish. If the sentence needs three products and a spreadsheet, the job is the path across them, and that path is what a build would replace.",
+            "Count the seats that actually log in. A per-seat price for a company of ten, with three people in the tool, is a different problem from a tool the whole team lives in.",
+          ],
+        },
+        {
+          heading: "Keep it when leaving would be the expensive part",
+          paras: [
+            "Stay when the product already completes the sentence you wrote, you can export the records in a form you can open, and the admin time is smaller than maintaining your own app. A specialist tool for payroll, email delivery, or card payments is usually in this group.",
+            "Also stay when nobody on the team, and nobody you will hire, can change a custom app. Owning code you cannot operate is a different kind of lock-in.",
+          ],
+          links: [
+            {
+              label: "Custom internal tools instead of SaaS",
+              href: "/solutions/internal-tools",
+            },
+          ],
+        },
+        {
+          heading: "Build when the workaround is the real product",
+          paras: [
+            "Build when people keep a side spreadsheet because the product’s record is missing a field you require, when a feature request has been open long enough that the team has stopped asking, or when the workflow is the thing your business does differently.",
+            "Before you cancel, export a sample and confirm you can read it. List the steps the replacement must do on day one, and the steps that can wait. The first version should cover the sentence you wrote, not the vendor’s entire feature grid.",
+          ],
+        },
+        {
+          heading: "Put a name next to maintenance",
+          paras: [
+            "Someone deploys it, watches for failed jobs, and changes a field when the business changes. That can be Full Stack Technologies under a defined engagement, or a person on your side after handoff. Write the name into the decision. A build with no maintainer is a trial you cannot cancel cleanly.",
+            "Bring your seat price and a rough count of workaround hours to the intro call. We will put them on a 12-month and a 24-month view of the same workflow.",
+          ],
+          links: [
+            {
+              label: "A 12- and 24-month cost example",
+              href: "/blog/build-vs-buy-software",
+            },
+            { label: "How we scope a first release", href: "/services/product-development" },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    "automate-one-workflow": {
+      type: "page",
+      label: "One workflow",
+      title: "Automate one workflow before you automate the company",
+      seoTitle: "Automate one workflow at a time",
+      desc: "Pick a repeated handoff, write the steps and the exceptions, and automate the path that never changes. Leave a person on the step that needs a decision.",
+      article: { published: "2026-12-16", modified: "2026-12-16" },
+      sections: [
+        {
+          heading: "Watch the step that happens every day",
+          paras: [
+            "Sit with the person who does the handoff. Write the trigger, the screens they touch, and the moment they know it is done. Five steps you have seen beat a diagram of the whole company.",
+            "If the steps are different on Tuesday from Monday, you are not ready to automate. You are ready to agree on one path and treat the rest as exceptions.",
+          ],
+        },
+        {
+          heading: "Separate the path from the exception",
+          paras: [
+            "The path is the case that needs no judgment: the form has the required fields, the customer exists, the amount matches. Automate that path, and store a record of each run.",
+            "The exception is a missing field, a duplicate, an amount that does not match, or a customer who asked for something the rule does not cover. Route those to a person with the input attached. An automation that guesses on the exception will be quietly wrong.",
+          ],
+          links: [{ label: "Workflow and AI automations", href: "/solutions/automations" }],
+        },
+        {
+          heading: "Add a model only where you can check it",
+          paras: [
+            "A model is useful when the input is messy and the output is a draft: a category, a set of fields pulled from a PDF, a reply someone else sends. Save the input and the output. The person who corrects a bad draft is the test.",
+            "Keep the model off the step that charges a card, deletes a record, or emails a customer until you have watched the boring path succeed. A fixed rule you can read is the better first version of that step.",
+          ],
+        },
+        {
+          heading: "Time the work you do today",
+          paras: [
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
+            "The automation you keep is the one someone can turn off, explain, and change. You hold the accounts it runs under. The handoff notes name the trigger, the exception queue, and who looks at it when it fails.",
+          ],
+          links: [
+            {
+              label: "Review what the generated code does",
+              href: "/blog/review-ai-generated-code",
+            },
+            {
+              label: "Work through a real change together",
+              href: "/services/ai-development-coaching",
+            },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
+        },
+      ],
+    },
+    "own-the-integration": {
+      type: "page",
+      label: "Own the integration",
+      title: "Own the connection between two tools you already pay for",
+      seoTitle: "Custom integrations you can change",
+      desc: "A small integration is often the right build: one trigger, the fields that move, and a failed request that must not create a second record.",
+      article: { published: "2026-12-16", modified: "2026-12-16" },
+      sections: [
+        {
+          heading: "Name the two systems and the field that gets retyped",
+          paras: [
+            "Pick one direction. “When an invoice is marked paid in the accounting tool, set the matching job to paid in the project tool.” That sentence is a scope. “Integrate our stack” is not.",
+            "Write the field names on both sides, including the id you will use to match a record. If the match is a customer name typed by hand, expect duplicates and decide what should happen when two records qualify.",
+          ],
+        },
+        {
+          heading: "Write the failure before the happy path",
+          paras: [
+            "The accounting tool will time out. The project tool will reject a closed job. The same event will arrive twice. Decide, in writing, whether a retry updates the original record or is ignored, and how a person finds the run that did not finish.",
+            "Test with sample records in a sandbox if the vendor has one. Do not point the first version at live customer data to see what happens.",
+          ],
+          links: [{ label: "Integrations we build", href: "/solutions/integrations" }],
+        },
+        {
+          heading: "Check the plan, not the marketing page",
+          paras: [
+            "The endpoint you need is often gated. Confirm it exists on the plan you pay for, and confirm you can create a key in an account the company owns. A key in a contractor’s personal login is not a handoff.",
+            "Note the vendor’s deprecation policy if they publish one. An integration is a small piece of software with a dependency you do not control. Budget a check when that vendor ships a new API version, even if the check is “read the changelog.”",
+          ],
+        },
+        {
+          heading: "Stop at the connection",
+          paras: [
+            "If the two tools do their jobs and the only waste is the retyping, ship the connection and leave the tools in place. Replacing both of them is a different project, with its own export, training, and maintenance. The internal-tools page is where that decision belongs.",
+          ],
+          links: [
+            { label: "Custom internal tools vs SaaS", href: "/solutions/internal-tools" },
+            { label: "Build, buy, or integrate", href: "/blog/build-vs-buy-software" },
+          ],
+        },
+        {
+          heading: "Book an intro call",
+          paras: [
+            "Send who it's for, the workflow you want to own, and what you use today. We reply by email and use the note to set a time.",
+          ],
+          cta: "message",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -3091,7 +3614,7 @@ const BLOG: Workspace = {
             },
           ],
           cta: "message",
-          ctaLabel: "Discuss the part of your app that needs a closer look →",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -3162,7 +3685,7 @@ const BLOG: Workspace = {
             },
           ],
           cta: "message",
-          ctaLabel: "Discuss your prototype →",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -3171,7 +3694,7 @@ const BLOG: Workspace = {
       label: "Build, buy, or integrate?",
       title: "Before another subscription: should you build, buy, or integrate?",
       seoTitle: "Build vs. buy software: a practical cost comparison",
-      desc: "Compare a custom tool with SaaS using the same workflow, ownership needs, and 12- and 24-month costs, with an explicitly illustrative example.",
+      desc: "Compare a custom tool with SaaS on the same workflow, including ownership and 12- and 24-month costs, using one worked example.",
       article: { published: "2026-10-30", modified: "2026-10-30" },
       sections: [
         {
@@ -3189,9 +3712,9 @@ const BLOG: Workspace = {
           ],
         },
         {
-          heading: "An illustrative cost comparison",
+          heading: "A worked example",
           paras: [
-            "These are fictional planning assumptions in US dollars, not FST prices, a quote, or observed client savings. Imagine a ten-person team choosing a simple internal reporting tool with the same required workflow in both options. No AI runs inside the finished app, and usage and scope stay constant.",
+            "Here is an example, not a client. A ten-person team is choosing a simple internal reporting tool, and both options do the same job. The figures are in US dollars. No AI runs inside the finished app, and usage and scope stay the same.",
             "The buy option assumes $500 for setup and migration, $50 per person per month, and $200 per month of internal administration and integration upkeep. The custom option assumes $8,000 for scoped design, implementation, review, and testing, $200 of initial AI-tool usage, $500 for migration and training, $75 per month of hosting and services, and $200 per month of maintenance and support effort.",
           ],
           table: {
@@ -3206,7 +3729,7 @@ const BLOG: Workspace = {
           },
         },
         {
-          heading: "Change the assumptions before trusting the answer",
+          heading: "What moves the total",
           paras: [
             "Each total is the one-time cost plus the number of months multiplied by both monthly costs. Buying is cheaper at 12 months in this example; the custom option is cheaper at 24. That result depends on the assumptions. If custom maintenance were $400 rather than $200 per month, its 24-month total would become $20,100 and buying would stay cheaper.",
             "This simplified comparison excludes taxes, financing, growth, new features, major incidents, and the cost of waiting for the build. Add them when relevant. If your app uses an AI API at runtime, include its usage separately from the AI tools used to develop it. Estimate a conservative case as well as the expected case, and write down who will own the ongoing work.",
@@ -3230,7 +3753,7 @@ const BLOG: Workspace = {
             { label: "How we agree on AI tools and costs", href: "/ai/resources" },
           ],
           cta: "message",
-          ctaLabel: "Discuss your build-or-buy decision →",
+          ctaLabel: "Book an intro call",
         },
       ],
     },
@@ -3296,7 +3819,7 @@ const BLOG: Workspace = {
             },
           ],
           cta: "message",
-          ctaLabel: "Discuss your project →",
+          ctaLabel: "Book an intro call",
         },
       ],
       article: {
@@ -3367,7 +3890,7 @@ const BLOG: Workspace = {
             },
           ],
           cta: "message",
-          ctaLabel: "Discuss your project →",
+          ctaLabel: "Book an intro call",
         },
       ],
       article: {
@@ -3438,7 +3961,7 @@ const BLOG: Workspace = {
             },
           ],
           cta: "message",
-          ctaLabel: "Discuss your project →",
+          ctaLabel: "Book an intro call",
         },
       ],
       article: {
@@ -4479,7 +5002,7 @@ for (const home of [PERSONAL_HOME, FST_HOME]) {
       ? [
           "The product pages here explain my contribution and engineering decisions. I publish the practical guides and AI resources at Full Stack Technologies, the studio I lead.",
         ]
-      : [],
+      : ["The product pages show the interfaces and the decisions behind them."],
     links: [
       { label: "Paradox: interactive storytelling", href: "/paradox/overview" },
       { label: "Timetrack: AI session tracking and reports", href: "/timetrack/overview" },
@@ -4491,10 +5014,12 @@ for (const home of [PERSONAL_HOME, FST_HOME]) {
       ...(personal
         ? PERSONAL_RESOURCES
         : [
+            { label: "Custom internal tools instead of SaaS", href: "/solutions/internal-tools" },
+            { label: "Workflow and AI automations", href: "/solutions/automations" },
             { label: "Build your first app release", href: "/services/product-development" },
             { label: "Review your app or prototype", href: "/services/codebase-rescue" },
             { label: "Learn to build with AI", href: "/services/ai-development-coaching" },
-            { label: "Read the product engineering blog", href: "/blog" },
+            { label: "Read the notes on owning your software", href: "/blog" },
             { label: "How we build with Claude Code and Codex", href: "/ai" },
             { label: "Prompts for each stage of delivery", href: "/prompts" },
           ]),
@@ -4520,16 +5045,17 @@ for (const home of [PERSONAL_HOME, FST_HOME]) {
             },
           ]
         : [
+            { label: "Solutions: tools, automations, and integrations", href: "/solutions" },
             { label: "Build your first app release", href: "/services/product-development" },
             { label: "App review and codebase rescue", href: "/services/codebase-rescue" },
             { label: "Build with me: AI coaching", href: "/services/ai-development-coaching" },
             { label: "Fractional CTO and embedded engineering", href: "/services/fractional-cto" },
-            { label: "Practical product engineering guides", href: "/blog" },
+            { label: "Notes on building instead of renting", href: "/blog" },
             { label: "AI tools, workflow, and resources", href: "/ai" },
             { label: "Reusable prompts and when to use them", href: "/prompts" },
           ],
       cta: "message",
-      ctaLabel: personal ? "Tell me what you're working on →" : "Discuss your app →",
+      ctaLabel: personal ? "Tell me what you're working on →" : "Book an intro call",
     });
   }
 }
@@ -4764,7 +5290,7 @@ function projectsFor(brand: BrandId): Workspace[] {
 
 const BRAND_WORKSPACES: Record<BrandId, Workspace[]> = {
   personal: [PERSONAL_HOME, ...projectsFor("personal")],
-  fst: [FST_HOME, ...projectsFor("fst"), SERVICES, BLOG, AI_PLAYBOOK, PROMPTS],
+  fst: [FST_HOME, ...projectsFor("fst"), SERVICES, SOLUTIONS, BLOG, AI_PLAYBOOK, PROMPTS],
 };
 
 export function workspacesFor(brand: BrandId): Workspace[] {
