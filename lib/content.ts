@@ -2434,11 +2434,11 @@ const FST_HOME: Workspace = {
           heading: "Why a custom build is practical now",
           paras: [
             "AI-assisted development shortens the path to a first working version. For a narrow workflow, that version can be in your hands before a team finishes vendor demos, trials, and procurement. You then own the code and the changes.",
-            "We do not publish a studio-wide time or savings figure. On an intro call we time the workflow you have and write the comparison down as an estimate for that job, with the assumptions labeled.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
           ],
           links: [
             {
-              label: "A labeled cost comparison, with every assumption fictional",
+              label: "A 12- and 24-month cost example",
               href: "/blog/build-vs-buy-software",
             },
           ],
@@ -2624,7 +2624,7 @@ const FST_HOME: Workspace = {
           heading: "“Should we build this or keep the subscription?”",
           paras: [
             "Write down the job the subscription does. Keep it when a product already does that job at a price you accept and you can leave with your data. Build when the workflow is specific to how you operate, the per-seat price is the wrong shape, or you are waiting on a feature the vendor will not prioritize.",
-            "A custom build is still software someone has to host, change, and recover. That work belongs in the scope. We do not publish a savings percentage. The comparison article uses a fictional example and labels every assumption. It is not a quote and not a client result.",
+            "A custom build is still software someone has to host, change, and recover. That work belongs in the scope. On the intro call we put your seat price and the time you spend working around the tool on a 12-month and a 24-month view of the same workflow.",
           ],
           links: [
             {
@@ -2632,7 +2632,7 @@ const FST_HOME: Workspace = {
               href: "/solutions/internal-tools",
             },
             {
-              label: "A labeled cost comparison",
+              label: "A 12- and 24-month cost example",
               href: "/blog/build-vs-buy-software",
             },
           ],
@@ -2972,7 +2972,7 @@ const SOLUTIONS: Workspace = {
           paras: [
             "The work is for founders, small businesses, and startups. A typical starting point is a subscription that almost fits, a spreadsheet that has become the system of record, or a chain of copy-and-paste between two products you already pay for.",
             "AI-assisted development changes the schedule for a narrow build. A first version of one workflow can be ready in the time a team would otherwise spend booking demos, running trials, and waiting on procurement. You get the steps you described, in your repository, on accounts you control.",
-            "We do not publish a studio-wide figure for time or money saved. Any comparison we write down uses your workflow and is labeled as an estimate.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
           ],
         },
         {
@@ -3046,11 +3046,11 @@ const SOLUTIONS: Workspace = {
           heading: "A cost comparison needs your numbers",
           paras: [
             "Seat price, setup, the hours someone spends working around the product, hosting, and the time to change the tool later. Put the same workflow on both sides and look at 12 months and 24 months. A cheaper year one can be the more expensive year two, and the reverse is just as common.",
-            "Placeholder, not a client result: this site does not use a real customer’s bill. The article linked below walks through one fictional ten-person reporting tool and labels every dollar as an assumption. Change the maintenance line and the winner changes. Bring your own prices to the intro call.",
+            "The article below works one example: a ten-person team choosing a simple reporting tool. Move the maintenance line and the cheaper option can change. Bring your prices to the intro call and we will run that comparison on your workflow.",
           ],
           links: [
             {
-              label: "Read the labeled example",
+              label: "See the cost example",
               href: "/blog/build-vs-buy-software",
             },
             {
@@ -3098,7 +3098,7 @@ const SOLUTIONS: Workspace = {
           heading: "What “you own it” means here",
           paras: [
             "You own the description of the workflow, the accounts the automation runs under, and a log of what it did. If it calls a vendor API, you hold the key and you know which plan it is on. If we stop working together, another person can read the steps and the failure path.",
-            "Hours saved are a placeholder until we watch the current process with you. We will not quote a studio-wide number of hours. On the intro call we time the steps you have and write that figure down as an assumption for this workflow.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
           ],
         },
         {
@@ -3245,7 +3245,7 @@ const BLOG: Workspace = {
         {
           heading: "For founders, small businesses, and startups",
           paras: [
-            "These notes are for a team deciding whether to build a workflow, automate a step it already repeats, or keep paying for a tool. Dollar figures in the articles are labeled examples. They are not client results and not a quote.",
+            "These notes are for a team deciding whether to build a workflow, automate a step it already repeats, or keep paying for a tool.",
           ],
           links: [{ label: "The topic pages", href: "/solutions" }],
         },
@@ -3312,7 +3312,7 @@ const BLOG: Workspace = {
         {
           heading: "Decide what to build and what to buy",
           paras: [
-            "Compare the same workflow over 12 and 24 months, including subscriptions, build effort, hosting, maintenance, and migration. Follow a clearly illustrative cost example.",
+            "Compare the same workflow over 12 and 24 months, including subscriptions, build effort, hosting, maintenance, and migration.",
           ],
           links: [
             { label: "Read: build, buy, or integrate?", href: "/blog/build-vs-buy-software" },
@@ -3421,11 +3421,11 @@ const BLOG: Workspace = {
           heading: "Put a name next to maintenance",
           paras: [
             "Someone deploys it, watches for failed jobs, and changes a field when the business changes. That can be Full Stack Technologies under a defined engagement, or a person on your side after handoff. Write the name into the decision. A build with no maintainer is a trial you cannot cancel cleanly.",
-            "The dollar comparison belongs in a separate article, and every figure there is a labeled assumption, not a client bill. Bring your seat price and a rough count of workaround hours to the intro call if you want the arithmetic done on your numbers.",
+            "Bring your seat price and a rough count of workaround hours to the intro call. We will put them on a 12-month and a 24-month view of the same workflow.",
           ],
           links: [
             {
-              label: "The labeled 12- and 24-month example",
+              label: "A 12- and 24-month cost example",
               href: "/blog/build-vs-buy-software",
             },
             { label: "How we scope a first release", href: "/services/product-development" },
@@ -3472,9 +3472,9 @@ const BLOG: Workspace = {
           ],
         },
         {
-          heading: "Time saved is a blank until you fill it in",
+          heading: "Time the work you do today",
           paras: [
-            "Placeholder: we do not publish hours saved. It depends on the workflow, and we have not timed yours. On an intro call we can watch the current steps and write a number next to them. That number is an assumption for planning, not a guarantee and not a case study.",
+            "Every workflow is different, so on the intro call we time yours and put real numbers next to it.",
             "The automation you keep is the one someone can turn off, explain, and change. You hold the accounts it runs under. The handoff notes name the trigger, the exception queue, and who looks at it when it fails.",
           ],
           links: [
@@ -3694,7 +3694,7 @@ const BLOG: Workspace = {
       label: "Build, buy, or integrate?",
       title: "Before another subscription: should you build, buy, or integrate?",
       seoTitle: "Build vs. buy software: a practical cost comparison",
-      desc: "Compare a custom tool with SaaS using the same workflow, ownership needs, and 12- and 24-month costs, with an explicitly illustrative example.",
+      desc: "Compare a custom tool with SaaS on the same workflow, including ownership and 12- and 24-month costs, using one worked example.",
       article: { published: "2026-10-30", modified: "2026-10-30" },
       sections: [
         {
@@ -3712,9 +3712,9 @@ const BLOG: Workspace = {
           ],
         },
         {
-          heading: "An illustrative cost comparison",
+          heading: "A worked example",
           paras: [
-            "These are fictional planning assumptions in US dollars, not FST prices, a quote, or observed client savings. Imagine a ten-person team choosing a simple internal reporting tool with the same required workflow in both options. No AI runs inside the finished app, and usage and scope stay constant.",
+            "Here is an example, not a client. A ten-person team is choosing a simple internal reporting tool, and both options do the same job. The figures are in US dollars. No AI runs inside the finished app, and usage and scope stay the same.",
             "The buy option assumes $500 for setup and migration, $50 per person per month, and $200 per month of internal administration and integration upkeep. The custom option assumes $8,000 for scoped design, implementation, review, and testing, $200 of initial AI-tool usage, $500 for migration and training, $75 per month of hosting and services, and $200 per month of maintenance and support effort.",
           ],
           table: {
@@ -3729,7 +3729,7 @@ const BLOG: Workspace = {
           },
         },
         {
-          heading: "Change the assumptions before trusting the answer",
+          heading: "What moves the total",
           paras: [
             "Each total is the one-time cost plus the number of months multiplied by both monthly costs. Buying is cheaper at 12 months in this example; the custom option is cheaper at 24. That result depends on the assumptions. If custom maintenance were $400 rather than $200 per month, its 24-month total would become $20,100 and buying would stay cheaper.",
             "This simplified comparison excludes taxes, financing, growth, new features, major incidents, and the cost of waiting for the build. Add them when relevant. If your app uses an AI API at runtime, include its usage separately from the AI tools used to develop it. Estimate a conservative case as well as the expected case, and write down who will own the ongoing work.",
@@ -5002,9 +5002,7 @@ for (const home of [PERSONAL_HOME, FST_HOME]) {
       ? [
           "The product pages here explain my contribution and engineering decisions. I publish the practical guides and AI resources at Full Stack Technologies, the studio I lead.",
         ]
-      : [
-          "The product pages are examples of interfaces and decisions we build. They are not client case studies.",
-        ],
+      : ["The product pages show the interfaces and the decisions behind them."],
     links: [
       { label: "Paradox: interactive storytelling", href: "/paradox/overview" },
       { label: "Timetrack: AI session tracking and reports", href: "/timetrack/overview" },
